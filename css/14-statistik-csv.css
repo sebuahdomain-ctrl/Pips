@@ -1,0 +1,20 @@
+/* ============ STATISTIK POSISI: dialog "Unduh data CSV" (js/19-statistik-csv.js) ============ */
+#csv-unduh { position: fixed; inset: 0; z-index: 95; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(0, 0, 0, 0.55); touch-action: manipulation; }
+#csv-unduh.hidden { display: none !important; }
+#csv-unduh .cu-card { width: 100%; max-width: 320px; padding: 18px 18px 14px; border-radius: 14px; background: #101815; border: 1px solid rgba(52, 211, 153, 0.22); box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6); color: var(--text); }
+#csv-unduh h3 { margin: 0 0 6px; font-size: 15px; font-weight: 700; line-height: 1.3; }
+#csv-unduh p { margin: 0 0 14px; font-size: 12.5px; font-weight: 500; line-height: 1.5; color: var(--silver-muted); }
+#csv-unduh .cu-f { display: block; margin: 0 0 16px; }
+#csv-unduh .cu-f span { display: block; margin-bottom: 6px; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--silver-muted); }
+#csv-unduh .cu-f input { width: 100%; height: 40px; padding: 0 12px; border-radius: 9px; border: 1px solid var(--line); background: var(--bg-deep); color: var(--text); font-family: 'JetBrains Mono', monospace; font-size: 16px; text-transform: uppercase; outline: none; }
+#csv-unduh .cu-f input:focus { border-color: var(--emerald-soft); }
+#csv-unduh .cu-btns { display: flex; gap: 8px; justify-content: flex-end; }
+#csv-unduh .cu-btns button { min-width: 72px; height: 36px; padding: 0 14px; border-radius: 9px; border: 1px solid var(--line); background: transparent; color: var(--text); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+#csv-unduh .cu-btns button:active { background: var(--press); }
+#csv-unduh .cu-btns button.pri { background: var(--emerald-primary); border-color: var(--emerald-primary); color: #04130d; }
+#csv-unduh .cu-btns button.pri:active { background: var(--emerald-soft); }
+#csv-unduh .cu-btns button:focus-visible { outline: 2px solid var(--emerald-soft); outline-offset: 2px; }
+@media (hover: hover) {
+    #csv-unduh .cu-btns button:hover { background: var(--hover); }
+    #csv-unduh .cu-btns button.pri:hover { background: var(--emerald-soft); }
+}

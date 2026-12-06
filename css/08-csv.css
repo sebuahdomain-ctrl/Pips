@@ -1,0 +1,242 @@
+/* ============ UPLOAD CSV: dialog "Hapus semua kotak?" ============ */
+#csv-ask {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.55);
+    touch-action: none;
+}
+#csv-ask.hidden { display: none !important; }
+
+#csv-ask .csv-card {
+    width: 100%;
+    max-width: 320px;
+    padding: 18px 18px 14px;
+    border-radius: 14px;
+    background: #101815;
+    border: 1px solid rgba(52, 211, 153, 0.22);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+    color: var(--text);
+}
+#csv-ask h3 {
+    margin: 0 0 6px;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+#csv-ask p {
+    margin: 0 0 16px;
+    font-size: 12.5px;
+    font-weight: 500;
+    line-height: 1.5;
+    color: var(--silver-muted);
+}
+#csv-ask .csv-btns {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+}
+#csv-ask .csv-btns button {
+    min-width: 76px;
+    height: 36px;
+    padding: 0 14px;
+    border-radius: 9px;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--text);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+}
+#csv-ask .csv-btns button:active { background: var(--press); }
+#csv-ask .csv-btns button.pri {
+    background: var(--emerald-primary);
+    border-color: var(--emerald-primary);
+    color: #04130d;
+}
+#csv-ask .csv-btns button.pri:active { background: var(--emerald-soft); }
+#csv-ask .csv-btns button:focus-visible { outline: 2px solid var(--emerald-soft); outline-offset: 2px; }
+@media (hover: hover) {
+    #csv-ask .csv-btns button:hover { background: var(--hover); }
+    #csv-ask .csv-btns button.pri:hover { background: var(--emerald-soft); }
+}
+
+/* Dialog tiga pilihan (menu tong sampah): tombol ditumpuk ke bawah, lebar penuh */
+#csv-ask .csv-btns button.hidden { display: none; }
+#csv-ask.tiga .csv-btns { flex-direction: column; gap: 8px; }
+#csv-ask.tiga .csv-btns button { width: 100%; }
+#csv-ask.tiga .csv-btns button[data-a="mid"] { order: 1; }
+#csv-ask.tiga .csv-btns button[data-a="yes"] { order: 2; }
+#csv-ask.tiga .csv-btns button[data-a="no"] { order: 3; }
+
+/* ============ TOMBOL TIME FRAME (bar atas) ============ */
+.tf-btn {
+    height: 30px;
+    min-width: 30px;
+    padding: 0 8px;
+    background: transparent;
+    border: 0;
+    border-radius: 6px;
+    color: var(--icon);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font: 600 13px/1 'Plus Jakarta Sans', system-ui, sans-serif;
+    letter-spacing: 0.2px;
+    cursor: default;
+    outline: none;
+    flex-shrink: 0;
+    -webkit-tap-highlight-color: transparent;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+.tf-btn.multi { cursor: pointer; }
+.tf-btn.multi:active { background: var(--press); color: var(--text); }
+.tf-btn.open { background: var(--press); color: var(--emerald-soft); }
+@media (hover: hover) { .tf-btn.multi:hover { background: var(--hover); color: var(--text); } }
+.tf-btn:focus-visible { outline: 2px solid var(--emerald-soft); outline-offset: -2px; }
+@media (max-width: 380px) { .tf-btn { min-width: 28px; padding: 0 6px; } }
+
+#tf-pop {
+    position: fixed;
+    z-index: 80;
+    min-width: 128px;
+    max-height: 60vh;
+    overflow-y: auto;
+    padding: 4px;
+    border-radius: 10px;
+    background: #101815;
+    border: 1px solid rgba(52, 211, 153, 0.22);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+}
+#tf-pop.hidden { display: none !important; }
+#tf-pop button {
+    width: 100%;
+    height: 38px;
+    padding: 0 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    background: transparent;
+    border: 0;
+    border-radius: 7px;
+    color: var(--text);
+    font: 600 13.5px/1 'Plus Jakarta Sans', system-ui, sans-serif;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+#tf-pop button:active { background: rgba(255, 255, 255, 0.08); }
+#tf-pop button.on { color: var(--emerald-soft); }
+#tf-pop button svg { width: 15px; height: 15px; }
+@media (hover: hover) { #tf-pop button:hover { background: var(--hover); } }
+
+/* ============ HALAMAN DAFTAR CSV ============ */
+#csv-page {
+    position: fixed;
+    inset: 0;
+    z-index: 85;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg-panel);
+    color: var(--text);
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+#csv-page.hidden { display: none !important; }
+#csv-page button { font-family: inherit; color: inherit; -webkit-tap-highlight-color: transparent; outline: none; }
+
+.cp-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 48px;
+    padding: 0 8px;
+    border-bottom: 1px solid var(--line);
+    flex-shrink: 0;
+}
+.cp-head h2 { flex: 1; margin: 0; font-size: 15px; font-weight: 700; }
+.cp-count { padding-right: 8px; font-size: 12px; font-weight: 500; color: var(--silver-muted); }
+.cp-back {
+    width: 32px; height: 32px; padding: 0;
+    display: flex; align-items: center; justify-content: center;
+    background: transparent; border: 0; border-radius: 6px; color: var(--icon); cursor: pointer;
+}
+.cp-back svg { width: 20px; height: 20px; }
+.cp-back:active { background: var(--press); color: var(--text); }
+
+.cp-list { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+.cp-item { display: flex; align-items: center; border-bottom: 1px solid var(--line); }
+.cp-item.on { background: rgba(16, 185, 129, 0.1); }
+.cp-main {
+    flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px;
+    padding: 12px 4px 12px 12px; background: transparent; border: 0; text-align: left; cursor: pointer;
+}
+.cp-main:active { background: var(--press); }
+.cp-ic {
+    width: 36px; height: 36px; flex-shrink: 0; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(255, 255, 255, 0.06); color: var(--icon);
+}
+.cp-ic svg { width: 18px; height: 18px; }
+.cp-mid { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.cp-nm { font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cp-sub { font-size: 12px; font-weight: 500; color: var(--silver-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cp-tf {
+    flex-shrink: 0; padding: 3px 8px; border-radius: 6px;
+    background: rgba(255, 255, 255, 0.08); font-size: 12px; font-weight: 700;
+}
+.cp-item.on .cp-tf { color: var(--emerald-soft); }
+.cp-ck { flex-shrink: 0; width: 18px; height: 18px; color: var(--emerald-soft); display: flex; }
+.cp-ck svg { width: 18px; height: 18px; }
+.cp-dots {
+    width: 40px; height: 48px; flex-shrink: 0; padding: 0;
+    display: flex; align-items: center; justify-content: center;
+    background: transparent; border: 0; color: var(--icon); cursor: pointer;
+}
+.cp-dots svg { width: 18px; height: 18px; }
+.cp-dots:active { color: var(--text); }
+
+.cp-foot { padding: 12px; border-top: 1px solid var(--line); flex-shrink: 0; }
+.cp-add {
+    width: 100%; height: 42px; display: flex; align-items: center; justify-content: center; gap: 8px;
+    background: transparent; border: 1px dashed rgba(52, 211, 153, 0.45); border-radius: 8px;
+    color: var(--emerald-soft); font-size: 14px; font-weight: 600; cursor: pointer;
+}
+.cp-add svg { width: 18px; height: 18px; }
+.cp-add:active { background: rgba(16, 185, 129, 0.12); }
+.cp-foot p { margin: 8px 0 0; text-align: center; font-size: 12px; font-weight: 500; color: var(--silver-muted); }
+
+.cp-sheet {
+    position: absolute; inset: 0; z-index: 2;
+    display: flex; align-items: flex-end; justify-content: center;
+    background: rgba(0, 0, 0, 0.55);
+}
+.cp-sheet.hidden { display: none !important; }
+.cp-card {
+    width: 100%; max-width: 420px; padding: 14px 14px calc(14px + env(safe-area-inset-bottom, 0px));
+    background: #101815; border: 1px solid rgba(52, 211, 153, 0.22); border-bottom: 0;
+    border-radius: 14px 14px 0 0; display: flex; flex-direction: column; gap: 8px;
+}
+.cp-card h3 { margin: 0 0 4px; font-size: 14px; font-weight: 700; word-break: break-all; }
+.cp-card button {
+    height: 42px; padding: 0 12px; border-radius: 8px; cursor: pointer;
+    background: rgba(255, 255, 255, 0.06); border: 0; font-size: 14px; font-weight: 600; text-align: center;
+}
+.cp-card button:active { background: rgba(255, 255, 255, 0.12); }
+.cp-card button.pri { background: var(--emerald-soft); color: #04201a; }
+.cp-card button.danger { color: #f87171; }
+.cp-card input {
+    height: 42px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.05); color: var(--text); font: 600 14px/1 'Plus Jakarta Sans', system-ui, sans-serif; outline: none;
+}
+.cp-card input:focus { border-color: rgba(52, 211, 153, 0.6); }
+.cp-row2 { display: flex; gap: 8px; }
+.cp-row2 button { flex: 1; }

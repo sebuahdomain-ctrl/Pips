@@ -1,0 +1,92 @@
+/* ================================================================
+   HALAMAN STATISTIK (tampilan saja)
+   - switch Kotak | Posisi di top bar halaman
+   - halaman Posisi (#btp-pos): semua kelas berawalan "ps-" dan dibatasi #btp-pos
+   Dimuat setelah 05-backtest.css
+================================================================ */
+
+.btp-head h2 { flex: 1 1 auto; }
+
+/* switch kapsul di kanan top bar */
+.btp-sw { flex: 0 0 auto; display: inline-flex; margin-right: 4px; padding: 3px; border-radius: 99px; background: var(--bg-deep); border: 1px solid var(--line); }
+.btp-sw button { padding: 6px 14px; border-radius: 99px; border: 1px solid transparent; background: none; color: var(--silver-muted); font-family: inherit; font-size: 12px; font-weight: 600; line-height: 1; cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; touch-action: manipulation; transition: background .2s, color .2s, border-color .2s; }
+.btp-sw button.on { background: rgba(16, 185, 129, .15); color: var(--emerald-soft); border-color: rgba(16, 185, 129, .3); }
+.btp-sw button:focus-visible { outline: 2px solid var(--emerald-soft); outline-offset: 1px; }
+
+/* ---------- halaman Posisi ---------- */
+#btp-pos { --deep: #080c0b; --dim: #5f736a; --g: #10b981; --g2: #34d399; --r: #ef4444; --r2: #f87171; --mu: #8fa39a; }
+#btp-pos * { box-sizing: border-box; }
+#btp-pos .ps-wrap { max-width: 960px; margin: 0 auto; padding: 16px 14px 40px; display: flex; flex-direction: column; gap: 12px; }
+#btp-pos .ps-m { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
+#btp-pos .ps-pos { color: var(--g2); }
+#btp-pos .ps-neg { color: var(--r2); }
+
+/* tombol unduh CSV */
+#btp-pos .ps-csv { display: flex; align-items: center; gap: 10px; width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg-panel); color: var(--text); font-family: inherit; font-size: 13px; font-weight: 600; text-align: left; cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; transition: border-color .2s, background .2s; }
+#btp-pos .ps-csv:active { background: #111a16; border-color: rgba(16, 185, 129, .4); }
+#btp-pos .ps-csv:focus-visible { outline: 2px solid var(--emerald-soft); outline-offset: 2px; }
+#btp-pos .ps-csv svg { flex: none; width: 18px; height: 18px; fill: none; stroke: var(--g2); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+#btp-pos .ps-csv span { flex: 1; }
+#btp-pos .ps-csv small { font-size: 11px; font-weight: 400; color: var(--mu); }
+
+/* kartu */
+#btp-pos .ps-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+#btp-pos .ps-c { padding: 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg-panel); }
+#btp-pos .ps-lab { font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--mu); }
+#btp-pos .ps-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+#btp-pos .ps-tag { padding: 2px 6px; border-radius: 5px; border: 1px solid rgba(16, 185, 129, .2); background: rgba(16, 185, 129, .1); color: var(--g2); font-size: 10px; }
+#btp-pos .ps-val { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; margin-top: 10px; font-size: 22px; font-weight: 600; }
+#btp-pos .ps-val small { font-size: 11px; font-weight: 400; color: var(--mu); }
+#btp-pos .ps-rows { display: flex; flex-direction: column; gap: 5px; margin-top: 12px; padding-top: 8px; border-top: 1px solid var(--line); }
+#btp-pos .ps-fr { display: flex; justify-content: space-between; gap: 8px; font-size: 11px; color: var(--mu); }
+#btp-pos .ps-fr b { font-size: 11px; font-weight: 500; color: var(--text); }
+#btp-pos .ps-bar { display: flex; gap: 2px; height: 8px; margin-top: 12px; border-radius: 99px; overflow: hidden; background: #16201c; }
+#btp-pos .ps-bar i { display: block; height: 100%; }
+#btp-pos .ps-leg { display: flex; justify-content: space-between; margin-top: 6px; font-size: 10px; }
+#btp-pos .ps-h { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 12px; padding-bottom: 12px; border-bottom: 1px solid var(--line); font-size: 13px; font-weight: 700; }
+#btp-pos .ps-h span { font-size: 11px; font-weight: 400; color: var(--mu); }
+#btp-pos .ps-two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+#btp-pos .ps-bx { padding: 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--deep); }
+#btp-pos .ps-bx.g { border-color: rgba(16, 185, 129, .22); }
+#btp-pos .ps-bx.r { border-color: rgba(239, 68, 68, .22); }
+#btp-pos .ps-nm { display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: var(--mu); }
+#btp-pos .ps-nm i { width: 7px; height: 7px; border-radius: 50%; }
+#btp-pos .ps-big { margin-top: 8px; font-size: 21px; font-weight: 600; }
+#btp-pos .ps-big small { margin-left: 4px; font-family: inherit; font-size: 11px; font-weight: 400; color: var(--mu); }
+#btp-pos .ps-bx .ps-rows { margin-top: 10px; }
+#btp-pos .ps-chead { display: flex; justify-content: space-between; gap: 8px; margin: 14px 0 8px; font-size: 11px; color: var(--mu); }
+#btp-pos .ps-note { margin: 0; font-size: 11px; line-height: 1.55; color: var(--mu); }
+#btp-pos .ps-note b { font-weight: 600; }
+#btp-pos .ps-note.mid { text-align: center; }
+
+/* 15 trade terakhir */
+#btp-pos .ps-chips { display: flex; flex-wrap: wrap; gap: 5px; padding: 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--deep); }
+#btp-pos .ps-chip { width: 24px; height: 24px; display: grid; place-items: center; border-radius: 6px; border: 1px solid; font: 700 10px 'JetBrains Mono', monospace; }
+#btp-pos .ps-chip.w { background: rgba(16, 185, 129, .18); color: var(--g2); border-color: rgba(16, 185, 129, .3); }
+#btp-pos .ps-chip.l { background: rgba(239, 68, 68, .18); color: var(--r2); border-color: rgba(239, 68, 68, .3); }
+#btp-pos .ps-chip.cur { box-shadow: 0 0 0 1px currentColor; }
+
+/* kurva */
+#btp-pos .ps-chart { display: block; width: 100%; height: auto; }
+
+/* tabel riwayat */
+#btp-pos .ps-tw { margin: 0 -14px -14px; overflow-x: auto; touch-action: pan-x pan-y; }
+#btp-pos table { width: 100%; min-width: 520px; border-collapse: collapse; }
+#btp-pos th { padding: 10px 14px; background: rgba(0, 0, 0, .25); border-bottom: 1px solid var(--line); font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; text-align: left; color: var(--mu); }
+#btp-pos td { padding: 11px 14px; border-bottom: 1px solid rgba(28, 38, 34, .7); font-size: 12px; }
+#btp-pos tr:last-child td { border-bottom: 0; }
+#btp-pos th.r, #btp-pos td.r { text-align: right; }
+#btp-pos .ps-sub { margin-top: 2px; font-size: 10px; color: var(--dim); }
+#btp-pos .ps-ty { padding: 2px 7px; border-radius: 5px; border: 1px solid; font-size: 11px; font-weight: 700; }
+#btp-pos .ps-ty.b, #btp-pos .ps-pill.w { background: rgba(16, 185, 129, .1); color: var(--g2); border-color: rgba(16, 185, 129, .2); }
+#btp-pos .ps-ty.s, #btp-pos .ps-pill.l { background: rgba(239, 68, 68, .1); color: var(--r2); border-color: rgba(239, 68, 68, .2); }
+#btp-pos .ps-pill { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 99px; border: 1px solid; font-size: 11px; font-weight: 600; }
+#btp-pos .ps-pill i { width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+
+@media (min-width: 720px) {
+  #btp-pos .ps-grid.k { grid-template-columns: repeat(4, 1fr); }
+  #btp-pos .ps-val { font-size: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btp-sw button, #btp-pos .ps-csv { transition: none; }
+}

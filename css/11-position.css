@@ -1,0 +1,56 @@
+/* ═══════════════════════════════════════════════════════════════
+   POSITION (Long & Short) — CSS (crosshair + gambar posisi)
+   Cari kode "POS-CSS-n":
+   POS-CSS-1  Zona sentuh (menutupi area chart saat mode Long/Short aktif)
+   POS-CSS-2  Garis crosshair & label harga/waktu
+   POS-CSS-3  Zona sentuh posisi terpilih
+   POS-CSS-4  Titik hijau kecil di tengah crosshair
+   POS-CSS-5  Toolbar posisi (gaya sama dengan toolbar rectangle)
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ---- POS-CSS-1: Zona sentuh ---- */
+#pos-draw { position: absolute; left: 0; top: 0; display: none; touch-action: none; z-index: 4; cursor: crosshair; user-select: none; -webkit-user-select: none; }
+
+/* ---- POS-CSS-2: Garis crosshair & label ---- */
+/* Garis putus-putus 1px, warna sama dengan crosshair bawaan chart. Digeser pakai transform (tidak memicu layout). */
+#pos-draw .lg-v, #pos-draw .lg-h { position: absolute; left: 0; top: 0; pointer-events: none; will-change: transform; }
+#pos-draw .lg-v { width: 0; height: 100%; border-left: 1px dashed #5f7a6e; }
+#pos-draw .lg-h { height: 0; width: 100%; border-top: 1px dashed #5f7a6e; }
+/* #pos-hx (crosshair handle) cuma memakai label .lg-p & .lg-t; garisnya digambar di kanvas chart.
+   Label melebar keluar dari zona: harga di kolom skala kanan, waktu di baris skala bawah */
+#pos-draw .lg-p, #pos-hx .lg-p, #pos-draw .lg-t, #pos-hx .lg-t { position: absolute; left: 0; top: 0; pointer-events: none; white-space: nowrap; font: 600 11px/1 'Plus Jakarta Sans', system-ui, sans-serif; color: #e6efe9; background: #0f5f47; padding: 4px 6px; border-radius: 3px; will-change: transform; }
+#pos-draw .lg-p, #pos-hx .lg-p { margin-top: -9px; padding: 4px 5px; }
+#pos-draw .lg-t, #pos-hx .lg-t { margin-left: 0; }
+
+/* ---- POS-CSS-3: Zona sentuh posisi terpilih (mengikuti posisi, dipotong sebatas area chart) ---- */
+#pos-hit { position: absolute; display: none; touch-action: none; z-index: 4; cursor: move; }
+
+/* ---- POS-CSS-4: Titik hijau kecil di tengah crosshair (indikator presisi) ---- */
+/* Gaya yang sama juga dipasang inline di 11-position.js sebagai cadangan; ini yang utama kalau mau diubah (ukuran/warna). */
+#pos-draw .lg-d { position: absolute; left: 0; top: 0; width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; background: #10b981; pointer-events: none; will-change: transform; }
+
+/* ---- POS-CSS-5: Toolbar posisi (disalin dari RECT-CSS-2, id diganti #pos-tb) ---- */
+#pos-tb { position: absolute; z-index: 6; display: none; align-items: center; gap: 4px; height: 44px; box-sizing: border-box; padding: 3px 5px 3px 0; border-radius: 12px; overflow: hidden; background: #18231e; border: 1px solid rgba(52,211,153,.22); box-shadow: 0 8px 24px rgba(0,0,0,.55), 0 0 0 1px rgba(0,0,0,.35); touch-action: none; user-select: none; -webkit-user-select: none; }
+#pos-tb.dragging { border-color: var(--emerald-primary); box-shadow: 0 12px 30px rgba(0,0,0,.65), 0 0 0 1px rgba(0,0,0,.35); }
+#pos-tb .tb-i { width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; flex: 0 0 auto; border: 0; border-radius: 10px; background: transparent; padding: 0; outline: none; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background .15s ease; touch-action: manipulation; }
+#pos-tb .tb-i:active { background: var(--press); }
+@media (hover: hover) { #pos-tb .tb-i:hover { background: var(--hover); } }
+#pos-tb .tb-i:focus-visible { outline: 2px solid var(--emerald-soft); outline-offset: -2px; }
+#pos-tb svg { width: 18px; height: 18px; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+/* Pegangan geser: kolom di kiri, dipisah garis tipis (mirip bar replay) */
+#pos-tb .g { width: 24px; height: 36px; border-radius: 0; background: transparent; cursor: grab; touch-action: none; }
+#pos-tb .g:active, #pos-tb .g:hover { background: transparent; }
+#pos-tb.dragging .g { cursor: grabbing; }
+#pos-tb .g svg { width: 14px; height: 20px; fill: #6f8a7e; stroke: none; }
+#pos-tb.dragging .g svg { fill: var(--emerald-soft); }
+#pos-tb .e svg, #pos-tb .c svg { stroke: var(--emerald-soft); }
+#pos-tb .d svg { stroke: #f05252; }
+
+/* ---- LOCK: tombol kunci objek (gembok terbuka = bebas, tertutup = terkunci) ---- */
+#pos-tb .l svg { stroke: var(--emerald-soft); }
+#pos-tb .l .lk-on { display: none; }
+#pos-tb.locked .l .lk-on { display: block; }
+#pos-tb.locked .l .lk-off { display: none; }
+#pos-tb.locked .l { background: rgba(52,211,153,.16); }
+#pos-tb.locked .l svg { stroke: var(--emerald-primary); }
+#pos-tb.locked .d { opacity: .35; }

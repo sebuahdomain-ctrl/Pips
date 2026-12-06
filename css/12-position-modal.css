@@ -1,0 +1,27 @@
+/* ═══════════════════════════════════════════════════════════════
+   POSITION (Long & Short) — halaman pengaturan (tahap 1: tampilan saja)
+   Memakai ulang kelas .rs-* dari 06-rect-modal.css (head, body, sec, row, lb, in, dot).
+   Di sini hanya aturan yang terikat id (#pm-...) dan sedikit tambahan.
+   ═══════════════════════════════════════════════════════════════ */
+#pm-page { position: fixed; inset: 0; z-index: 71; display: flex; flex-direction: column; background: var(--bg-deep); color: var(--text); user-select: none; -webkit-user-select: none; }
+#pm-page input { user-select: text; -webkit-user-select: text; }
+#pm-back { flex: 0 0 auto; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; padding: 0; border: 0; border-radius: 10px; background: transparent; color: var(--icon); cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; }
+#pm-back:active { background: var(--press); color: var(--text); }
+#pm-back:focus-visible, #pm-save:focus-visible { outline: 2px solid var(--emerald-soft); outline-offset: -2px; }
+#pm-back svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+#pm-page .rs-head h2 { flex: 1 1 auto; min-width: 0; margin: 0; font-size: 16px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#pm-save { flex: 0 0 auto; height: 36px; padding: 0 14px; border: 0; border-radius: 10px; background: transparent; color: var(--emerald-soft); font: inherit; font-size: 13px; font-weight: 700; letter-spacing: .05em; cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; }
+#pm-save:active { background: var(--press); }
+/* Input rata kanan; satuan ("pips") ada di KIRI input */
+.pm-fld { display: flex; align-items: center; gap: 8px; }
+.pm-unit { flex: 0 0 auto; font-size: 13px; font-weight: 500; color: var(--silver-muted); }
+#pm-page .rs-dot:focus-visible { outline: 2px solid var(--emerald-soft); outline-offset: 2px; }
+/* Isian tidak valid saat diketik: garis merah (nilai chart tidak berubah) */
+#pm-page .rs-in.bad { border-color: #f05252; }
+/* Border: slider ketebalan (tampilan sama dengan rectangle; baru tampilan, belum ada logika) */
+.pm-bd { display: flex; align-items: center; gap: 14px; flex: 0 1 220px; min-width: 0; }
+/* Logika candle masuk: switch Default | Kustom (kapsul, gaya sama dengan switch Kotak | Posisi di Statistik) */
+.pm-sw { flex: 0 0 auto; display: inline-flex; padding: 3px; border-radius: 99px; background: var(--bg-deep); border: 1px solid var(--line); }
+.pm-sw button { padding: 6px 14px; border-radius: 99px; border: 1px solid transparent; background: none; color: var(--silver-muted); font-family: inherit; font-size: 12px; font-weight: 600; line-height: 1; cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; touch-action: manipulation; transition: background .2s, color .2s, border-color .2s; }
+.pm-sw button.on { background: rgba(16, 185, 129, .15); color: var(--emerald-soft); border-color: rgba(16, 185, 129, .3); }
+.pm-sw button:focus-visible { outline: 2px solid var(--emerald-soft); outline-offset: 1px; }

@@ -1,0 +1,249 @@
+/* ============================================================
+   Pips BacktesTool — style.css
+   ============================================================ */
+
+:root {
+    --bg-deep: #0a0f0d;
+    --bg-panel: #0d1311;
+    --emerald-primary: #10b981;
+    --emerald-soft: #34d399;
+    --line: #1c2622;
+    --text: #e2e8f0;
+    --icon: #9db0a7;
+    --hover: rgba(255, 255, 255, 0.06);
+    --press: rgba(255, 255, 255, 0.11);
+    --silver-muted: #8fa39a;
+    --bar-h: 40px;
+    --sub-h: 38px;
+    --app-height: 100vh;
+    --bt-t: #3b82f6;
+    --bt-f: #ef4444;
+    --bt-n: #94a3b8;
+}
+
+* {
+    box-sizing: border-box;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+body, html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    height: 100dvh;
+    height: var(--app-height);
+    background-color: var(--bg-deep);
+    overflow: hidden;
+    touch-action: none;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ============ TOP BAR ============ */
+#top-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: var(--bar-h);
+    background: var(--bg-panel);
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    padding: 0 8px;
+    gap: 8px;
+    z-index: 20;
+}
+
+/* Tombol Gambar/Objek menyala emerald saat bar bawah terbuka */
+body.subbar-open #bar-toggle-btn {
+    background: rgba(16, 185, 129, 0.14);
+    color: var(--emerald-soft);
+}
+
+/* ============ BRAND / LOGO ============ */
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-shrink: 0;
+}
+
+.brand-mark {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    background: var(--emerald-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.brand-mark svg { width: 12px; height: 12px; }
+
+.brand-name {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0;
+    line-height: 1;
+    color: var(--text);
+}
+
+/* ============ TOP-BAR KANAN ============ */
+#top-bar-right {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+#top-bar-right::-webkit-scrollbar { display: none; }
+
+/* Garis pemisah antar kelompok alat */
+.bar-sekat {
+    width: 1px;
+    height: 18px;
+    background: var(--line);
+    margin: 0 5px;
+    flex-shrink: 0;
+}
+
+/* ============ TOOL BUTTON ============ */
+.tool-btn {
+    width: 30px;
+    height: 30px;
+    background: transparent;
+    border: 0;
+    border-radius: 6px;
+    color: var(--icon);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+    outline: none;
+    transition: background 0.15s ease, color 0.15s ease;
+    -webkit-tap-highlight-color: transparent;
+    flex-shrink: 0;
+}
+
+@media (hover: hover) {
+    .tool-btn:hover { background: var(--hover); color: var(--text); }
+    body.subbar-open #bar-toggle-btn:hover { background: rgba(16, 185, 129, 0.2); color: var(--emerald-soft); }
+}
+
+.tool-btn:active { background: var(--press); color: var(--text); }
+
+/* Undo / Redo mati kalau tidak ada riwayat */
+.tool-btn:disabled { opacity: 0.35; cursor: default; pointer-events: none; }
+
+.tool-btn:focus-visible {
+    outline: 2px solid var(--emerald-soft);
+    outline-offset: -2px;
+}
+
+.tool-icon {
+    width: 17px;
+    height: 17px;
+}
+
+/* Ikon tool objek digambar di kanvas 28x28, ditampilkan sedikit lebih besar */
+.tool-icon.lg {
+    width: 24px;
+    height: 24px;
+}
+
+/* Titik pegangan berlubang: isinya mengikuti warna latar bar */
+.tool-icon .knob { fill: var(--bg-panel); }
+
+/* Tool objek yang sedang dipilih: ikon jadi emerald */
+#sub-bar .tool-btn.selected { color: var(--emerald-soft); }
+
+#sub-bar .tool-btn {
+    width: 34px;
+    height: 30px;
+}
+
+/* ============ SUB-BAR (tool objek) ============ */
+#sub-bar {
+    position: absolute;
+    top: var(--bar-h);
+    left: 0;
+    width: 100%;
+    height: var(--sub-h);
+    background: var(--bg-panel);
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    padding: 0 8px;
+    gap: 2px;
+    z-index: 10;
+    transform: translateY(-100%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.15s ease;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+#sub-bar::-webkit-scrollbar { display: none; }
+
+body.subbar-open #sub-bar {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* ============ CHART CONTAINER ============ */
+#chartWrap {
+    position: absolute;
+    top: var(--bar-h);
+    left: 0;
+    width: 100%;
+    height: calc(100% - var(--bar-h));
+    z-index: 1;
+    background: var(--bg-deep);
+    touch-action: none;
+}
+
+#lwChart { position: absolute; inset: 0; touch-action: none; z-index: 1; }
+
+#empty {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: var(--silver-muted);
+    font-size: 13px;
+    text-align: center;
+    padding: 24px;
+    z-index: 5;
+    background: var(--bg-deep);
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.hidden { display: none !important; }
+
+
+/* ============ RESPONSIVE ============ */
+@media (max-width: 380px) {
+    #top-bar { padding: 0 6px; gap: 6px; }
+    .tool-btn { width: 28px; }
+    .bar-sekat { margin: 0 3px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * { transition-duration: 0.01ms !important; }
+}
+
+

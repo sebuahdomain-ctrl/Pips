@@ -1,0 +1,185 @@
+/* ============ FLOAT BAR REPLAY ============ */
+body.replay-open #btn-replay {
+    background: rgba(16, 185, 129, 0.14);
+    color: var(--emerald-soft);
+}
+
+#replay-bar {
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: flex;
+    align-items: stretch;
+    width: max-content;
+    max-width: calc(100vw - 16px);
+    background: #18231e;
+    border: 1px solid rgba(52, 211, 153, 0.22);
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(0, 0, 0, 0.35);
+    overflow: hidden;
+    z-index: 30;
+    touch-action: none;
+}
+#replay-bar.dragging {
+    border-color: var(--emerald-primary);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(0, 0, 0, 0.35);
+}
+
+/* Titik geser: kolom di sisi kiri */
+#replay-grip {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 20px;
+    background: transparent;
+    color: #6f8a7e;
+    cursor: grab;
+    touch-action: none;
+}
+#replay-bar.dragging #replay-grip { cursor: grabbing; color: var(--emerald-soft); }
+#replay-grip svg { display: block; width: 14px; height: 20px; }
+
+#replay-body {
+    display: flex;
+    align-items: center;
+    padding: 8px;
+}
+
+#replay-controls {
+    display: flex;
+    gap: 4px;
+}
+
+.rp-btn {
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+    color: #b9c9c1;
+    cursor: pointer;
+    outline: none;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    -webkit-tap-highlight-color: transparent;
+    transition: background 0.15s ease, color 0.15s ease;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+}
+.rp-btn:active { background: var(--press); }
+@media (hover: hover) { .rp-btn:hover { background: var(--hover); color: var(--text); } }
+
+/* Tombol utama (Play): satu-satunya aksen emerald, supaya menonjol dari chart */
+#rp-play {
+    background: var(--emerald-primary);
+    color: #052e22;
+}
+#rp-play:active { background: var(--emerald-soft); }
+@media (hover: hover) { #rp-play:hover { background: var(--emerald-soft); color: #052e22; } }
+.rp-btn svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.rp-btn.rp-speed { width: 34px; padding: 0; }
+
+/* Input tanggal bawaan browser, disembunyikan; dibuka lewat tombol kalender */
+#rp-date-input {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+    border: 0;
+    padding: 0;
+    z-index: 1;
+}
+
+/* Tombol nonaktif (play/step sebelum bar dipilih, atau sudah di ujung data) */
+.rp-btn:disabled { opacity: 0.35; cursor: default; pointer-events: none; }
+/* Tombol select bar menyala saat mode memilih bar */
+.rp-btn.active { background: rgba(16, 185, 129, 0.18); color: var(--emerald-soft); }
+
+/* Garis pilih bar: garis putus-putus vertikal + kenop untuk digeser */
+#rp-line {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 0;
+    height: 0;
+    z-index: 25;
+    pointer-events: none;
+}
+#rp-line::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    border-left: 1px dashed var(--emerald-soft);
+    opacity: 0.9;
+}
+#rp-knob {
+    position: absolute;
+    left: -15px;
+    top: calc(50% - 15px);
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #18231e;
+    border: 1px solid var(--emerald-primary);
+    border-radius: 50%;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+    color: var(--emerald-soft);
+    cursor: ew-resize;
+    pointer-events: auto;
+    touch-action: none;
+}
+#rp-knob svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Layar sempit: tombol dirampingkan supaya panel tetap muat di area plot */
+@media (max-width: 340px) {
+    #replay-controls { gap: 3px; }
+    .rp-btn { width: 26px; height: 26px; }
+    .rp-btn svg { width: 14px; height: 14px; }
+    .rp-btn.rp-speed { width: 30px; }
+    #replay-body { padding: 7px; }
+}
+
+/* Saat garis pilih bar aktif: objek gambar tidak menangkap sentuhan,
+   jadi ketuk di chart cuma untuk memulai replay. */
+body.rp-selecting #positions-layer *,
+body.rp-selecting #positions-back *,
+body.rp-selecting #drawings-container *,
+body.rp-selecting #pos-axis *,
+body.rp-selecting #hline-hit,
+body.rp-selecting #hline-handle,
+body.rp-selecting #rect-toolbar {
+    pointer-events: none !important;
+}
+

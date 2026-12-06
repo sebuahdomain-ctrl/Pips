@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Pips - Prototipe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/lightweight-charts@5.0.1/dist/lightweight-charts.standalone.production.js" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="css/01-base.css?v=06">
+<link rel="stylesheet" href="css/02-replay.css?v=05">
+<link rel="stylesheet" href="css/03-rect.css?v=14">
+<link rel="stylesheet" href="css/04-fullscreen.css?v=05">
+<link rel="stylesheet" href="css/05-backtest.css?v=07">
+<link rel="stylesheet" href="css/06-rect-modal.css?v=05">
+<link rel="stylesheet" href="css/07-color-picker.css?v=05">
+<link rel="stylesheet" href="css/08-csv.css?v=06">
+<link rel="stylesheet" href="css/11-position.css?v=08">
+<link rel="stylesheet" href="css/12-position-modal.css?v=06">
+<link rel="stylesheet" href="css/13-statistik.css?v=01">
+<link rel="stylesheet" href="css/14-statistik-csv.css?v=02">
+<link rel="stylesheet" href="css/15-indikator.css?v=02">
+<link rel="stylesheet" href="css/16-grid.css?v=02">
+<link rel="stylesheet" href="css/17-hline.css?v=03">
+<link rel="stylesheet" href="css/18-hline-modal.css?v=01">
+<link rel="stylesheet" href="css/19-json-tanda.css?v=01">
+<link rel="stylesheet" href="css/20-snr-halaman.css?v=02">
+</head>
+<body>
+
+<div id="top-bar">
+
+        <!-- Logo Pips -->
+        <div class="brand">
+            <div class="brand-mark">
+                <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M20.5 3.5C18.2 3.5 12.8 5.2 9.5 8.5C6.2 11.8 5 16.5 5 19C7.5 19 12.2 17.8 15.5 14.5C18.8 11.2 20.5 5.8 20.5 3.5Z" fill="#ffffff"/>
+                    <path d="M5 19L13 11" stroke="#065f46" stroke-width="2.2" stroke-linecap="round"/>
+                </svg>
+            </div>
+            <h1 class="brand-name">Pips</h1>
+        </div>
+
+        <!-- Input file CSV (tersembunyi) -->
+        <input type="file" id="csvInput" multiple
+               style="position:fixed; top:-9999px; left:-9999px; width:1px; height:1px; opacity:0;"
+               tabindex="-1">
+
+        <!-- Input file JSON tanda candle (tersembunyi; tanpa accept & tidak disabled, sama alasannya dengan csvInput) -->
+        <input type="file" id="jsonInput"
+               style="position:fixed; top:-9999px; left:-9999px; width:1px; height:1px; opacity:0;"
+               tabindex="-1">
+
+        <!-- Deretan alat (kanan) -->
+        <div id="top-bar-right">
+
+            <!-- Unggah CSV & Mulai ulang (hapus semua data tersimpan) -->
+            <label for="csvInput" class="tool-btn" id="btn-upload-csv"
+                   aria-label="Upload CSV" title="Unggah berkas CSV">
+                <svg class="tool-icon" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                    <polyline points="14 2 14 8 20 8"/>
+                    <line x1="12" y1="18" x2="12" y2="12"/>
+                    <polyline points="9 15 12 12 15 15"/>
+                </svg>
+            </label>
+
+            <button class="tool-btn" id="clearCsvBtn"
+                    aria-label="Mulai ulang" title="Mulai ulang">
+                <svg class="tool-icon" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="3 6 5 6 21 6"></polyline>
+                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                </svg>
+            </button>
+
+            <!-- Time frame (label otomatis dari CSV aktif; menu pilihan hanya muncul kalau ada lebih dari 1 time frame) -->
+            <div class="bar-sekat"></div>
+            <button type="button" class="tf-btn" id="tfBtn" aria-label="Time frame" title="Time frame">-</button>
+
+            <div class="bar-sekat"></div>
+
+            <!-- Tipe chart -->
+            <div style="position: relative; display: flex;" title="Tipe candlestick">
+                <button class="tool-btn" aria-label="Tipe candlestick">
+                    <div id="chartTypeIconContainer"
+                         style="display:flex; align-items:center; justify-content:center;">
+                        <svg class="tool-icon" viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="1.8"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="8"  y1="3"  x2="8"  y2="7"/>
+                            <rect x="6"  y="7"  width="4" height="8" rx="0.5" fill="currentColor"/>
+                            <line x1="8"  y1="15" x2="8"  y2="21"/>
+                            <line x1="16" y1="5"  x2="16" y2="10"/>
+                            <rect x="14" y="10" width="4" height="6" rx="0.5" stroke="currentColor" fill="none"/>
+                            <line x1="16" y1="16" x2="16" y2="19"/>
+                        </svg>
+                    </div>
+                </button>
+                <select id="chartTypeSel" aria-label="Pilih tipe chart"
+                        style="position: absolute; inset: 0; width: 100%; height: 100%;
+                               opacity: 0; cursor: pointer;
+                               -webkit-appearance: none; appearance: none;">
+                    <option value="candle">Candlestick</option>
+                    <option value="hollow">Hollow Candle</option>
+                    <option value="line">Line Chart</option>
+                </select>
+            </div>
+
+            <!-- Indikator: buka popup daftar indikator (tampilan saja; logika popup di js/20-indikator.js) -->
+            <button class="tool-btn" id="btn-indikator" aria-label="Indikator" aria-haspopup="dialog" aria-expanded="false" title="Indikator">
+                <svg class="tool-icon" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M6 18c2 0 3-1 3.5-3l1.5-6.5C11.5 6.5 13 5 15.5 5c1 0 1.8.3 2.5.8"/>
+                    <path d="M7 11h7"/>
+                    <path d="M15 14l5 6"/>
+                    <path d="M20 14l-5 6"/>
+                </svg>
+            </button>
+
+            <!-- Bar Replay: buka/tutup float bar replay -->
+            <button class="tool-btn" id="btn-replay" aria-label="Bar Replay" aria-pressed="false" title="Bar Replay">
+                <svg class="tool-icon" viewBox="0 0 24 24"
+                     fill="currentColor" fill-opacity="0.18"
+                     stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="7 4 19 12 7 20 7 4"/>
+                </svg>
+            </button>
+
+            <div class="bar-sekat"></div>
+
+            <!-- Undo & Redo (logika di js/03-rect.js, cari "RECT-12") -->
+            <button class="tool-btn" id="btn-undo" aria-label="Undo" title="Undo" disabled>
+                <svg class="tool-icon" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 7v6h6"/>
+                    <path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/>
+                </svg>
+            </button>
+            <button class="tool-btn" id="btn-redo" aria-label="Redo" title="Redo" disabled>
+                <svg class="tool-icon" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 7v6h-6"/>
+                    <path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3l3 2.7"/>
+                </svg>
+            </button>
+
+            <div class="bar-sekat"></div>
+
+            <!-- Buka / Tutup sub-bar tool objek -->
+            <button class="tool-btn" id="bar-toggle-btn"
+                    aria-label="Tool objek" aria-expanded="false" title="Tool objek">
+                <svg class="tool-icon" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M8.3 10a.7.7 0 0 1-.626-1.079L11.4 3a.7.7 0 0 1 1.198-.043L16.3 8.9a.7.7 0 0 1-.572 1.1Z"/>
+                    <rect x="3" y="14" width="7" height="7" rx="1"/>
+                    <circle cx="17.5" cy="17.5" r="3.5"/>
+                </svg>
+            </button>
+
+            <div class="bar-sekat"></div>
+
+            <!-- Layar penuh -->
+            <button class="tool-btn" id="btn-fullscreen"
+                    aria-label="Layar penuh" title="Layar penuh">
+                <svg class="tool-icon" id="fs-icon-enter" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M8 3H5a2 2 0 0 0-2 2v3"/>
+                    <path d="M21 8V5a2 2 0 0 0-2-2h-3"/>
+                    <path d="M3 16v3a2 2 0 0 0 2 2h3"/>
+                    <path d="M16 21h3a2 2 0 0 0 2-2v-3"/>
+                </svg>
+                <svg class="tool-icon hidden" id="fs-icon-exit" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M8 3v3a2 2 0 0 1-2 2H3"/>
+                    <path d="M21 8h-3a2 2 0 0 1-2-2V3"/>
+                    <path d="M3 16h3a2 2 0 0 1 2 2v3"/>
+                    <path d="M16 21v-3a2 2 0 0 1 2-2h3"/>
+                </svg>
+            </button>
+
+        </div>
+    </div><!-- /#top-bar -->
+
+
+    <!-- ============ SUB-BAR: Tool Objek ============ -->
+    <div id="sub-bar">
+
+      <div class="tool-group" id="tools-normal">
+
+        <!-- Long Position -->
+        <button class="tool-btn" data-tool="long"
+                aria-label="Proyeksi buy" aria-pressed="false"
+                title="Proyeksi buy (Long Position)">
+            <svg class="tool-icon lg" viewBox="0 0 28 28" fill="none"
+                 stroke="currentColor" stroke-width="1.5"
+                 stroke-linecap="round" stroke-linejoin="round">
+                <circle class="knob" cx="5" cy="6" r="2.2"/>
+                <line x1="7.2" y1="6"  x2="25" y2="6"/>
+                <line x1="3"   y1="16" x2="25" y2="16"/>
+                <circle class="knob" cx="5" cy="22" r="2.2"/>
+                <line x1="7.2" y1="22" x2="25" y2="22"/>
+                <text x="14" y="13.6" font-size="6.5" font-weight="700"
+                      font-family="Arial, Helvetica, sans-serif"
+                      text-anchor="middle" fill="currentColor" stroke="none">L</text>
+            </svg>
+        </button>
+
+        <!-- Short Position -->
+        <button class="tool-btn" data-tool="short"
+                aria-label="Proyeksi sell" aria-pressed="false"
+                title="Proyeksi sell (Short Position)">
+            <svg class="tool-icon lg" viewBox="0 0 28 28" fill="none"
+                 stroke="currentColor" stroke-width="1.5"
+                 stroke-linecap="round" stroke-linejoin="round">
+                <circle class="knob" cx="5" cy="6" r="2.2"/>
+                <line x1="7.2" y1="6"  x2="25" y2="6"/>
+                <line x1="3"   y1="12" x2="25" y2="12"/>
+                <circle class="knob" cx="5" cy="22" r="2.2"/>
+                <line x1="7.2" y1="22" x2="25" y2="22"/>
+                <text x="14" y="19.6" font-size="6.5" font-weight="700"
+                      font-family="Arial, Helvetica, sans-serif"
+                      text-anchor="middle" fill="currentColor" stroke="none">S</text>
+            </svg>
+        </button>
+
+        <!-- Rectangle -->
+        <button class="tool-btn" data-tool="rectangle"
+                aria-label="Rectangle" aria-pressed="false" title="Rectangle">
+            <svg class="tool-icon lg" viewBox="0 0 28 28" fill="none"
+                 stroke="currentColor" stroke-width="1.5"
+                 stroke-linecap="round" stroke-linejoin="round">
+                <rect x="6" y="6" width="16" height="16"/>
+                <circle class="knob" cx="6"  cy="6"  r="2.2"/>
+                <circle class="knob" cx="22" cy="6"  r="2.2"/>
+                <circle class="knob" cx="6"  cy="22" r="2.2"/>
+                <circle class="knob" cx="22" cy="22" r="2.2"/>
+            </svg>
+        </button>
+
+        <!-- Garis Horizontal -->
+        <button class="tool-btn" data-tool="hline"
+                aria-label="Garis horizontal" aria-pressed="false"
+                title="Garis horizontal">
+            <svg class="tool-icon lg" viewBox="0 0 28 28" fill="none"
+                 stroke="currentColor" stroke-width="1.5"
+                 stroke-linecap="round" stroke-linejoin="round">
+                <line x1="3"    y1="14" x2="11.6" y2="14"/>
+                <line x1="16.4" y1="14" x2="25"   y2="14"/>
+                <circle class="knob" cx="14" cy="14" r="2.4"/>
+            </svg>
+        </button>
+
+      </div><!-- /#tools-normal -->
+
+      <!-- Tool mode Backtest: hanya Statistik + Unggah JSON (semua objek gambar ada di mode Analisis) -->
+      <div class="tool-group" id="tools-bt">
+
+        <button class="bt-act" id="bt-prob" aria-label="Statistik" title="Lihat statistik">
+            <svg class="tool-icon lg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <g transform="translate(12 12) scale(.68) translate(-12 -12)">
+                    <rect vector-effect="non-scaling-stroke" x="2.3" y="12" width="4.7" height="10" rx="1.2"/>
+                    <rect vector-effect="non-scaling-stroke" x="9.65" y="2" width="4.7" height="20" rx="1.2"/>
+                    <rect vector-effect="non-scaling-stroke" x="17" y="7.6" width="4.7" height="14.4" rx="1.2"/>
+                </g>
+            </svg>
+        </button>
+
+        <!-- Upload JSON tanda candle (v76): label -> #jsonInput. Kalau sudah ada tanda, ketukan dicegat js/25-json-tanda.js dan membuka dialog kelola/laporan -->
+        <label for="jsonInput" class="bt-act" id="bt-json" role="button" tabindex="0"
+               aria-label="Unggah JSON tanda candle" title="Unggah JSON tanda candle">
+            <svg class="tool-icon lg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <g transform="translate(12 12) scale(.68) translate(-12 -12)">
+                    <path vector-effect="non-scaling-stroke" d="M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/>
+                    <path vector-effect="non-scaling-stroke" d="M12 16V3"/>
+                    <path vector-effect="non-scaling-stroke" d="M7.5 7.5 12 3l4.5 4.5"/>
+                </g>
+            </svg>
+        </label>
+
+      </div><!-- /#tools-bt -->
+
+        <!-- Switch toggle: Analisis <-> Backtest (label di dalam, bulatan meluncur) -->
+        <button class="bt-switch" id="bt-switch" role="switch" aria-checked="false"
+                aria-label="Mode backtest" title="Mode backtest">
+            <i class="bt-knob"></i>
+            <span class="bt-t1"><span class="bt-lbl">Analisis</span><span class="bt-lbl-s">Ana</span></span>
+            <span class="bt-t2"><span class="bt-lbl">Backtest</span><span class="bt-lbl-s">BT</span></span>
+        </button>
+
+        <!-- Hanya tampil di sidebar (layar penuh + landscape) -->
+        <div class="fs-side-sekat"></div>
+        <button class="fs-exit-btn" id="fs-exit-btn" aria-label="Keluar layar penuh" title="Keluar layar penuh">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M8 3v3a2 2 0 0 1-2 2H3"/>
+                <path d="M21 8h-3a2 2 0 0 1-2-2V3"/>
+                <path d="M3 16h3a2 2 0 0 1 2 2v3"/>
+                <path d="M16 21v-3a2 2 0 0 1 2-2h3"/>
+            </svg>
+        </button>
+
+    </div><!-- /#sub-bar -->
+
+
+    <div id="chartWrap"><div id="lwChart"></div></div>
+
+<!-- Float bar replay -->
+    <div id="replay-bar" class="hidden" role="group" aria-label="Kontrol bar replay">
+        <div id="replay-grip" aria-label="Geser panel">
+            <svg viewBox="0 0 16 20" fill="currentColor" aria-hidden="true">
+                <circle cx="5" cy="4" r="1.3"/><circle cx="11" cy="4" r="1.3"/>
+                <circle cx="5" cy="10" r="1.3"/><circle cx="11" cy="10" r="1.3"/>
+                <circle cx="5" cy="16" r="1.3"/><circle cx="11" cy="16" r="1.3"/>
+            </svg>
+        </div>
+        <div id="replay-body">
+            <div id="replay-controls">
+                <button class="rp-btn" id="rp-pick" aria-label="Pilih bar" title="Pilih bar">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+                </button>
+                <button class="rp-btn" id="rp-date" aria-label="Pilih tanggal" title="Pilih tanggal">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                </button>
+                <button class="rp-btn" id="rp-back" aria-label="Step mundur" title="Step mundur">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+                </button>
+                <button class="rp-btn" id="rp-play" aria-label="Play" title="Play">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                </button>
+                <button class="rp-btn" id="rp-fwd" aria-label="Step maju" title="Step maju">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+                </button>
+                <button class="rp-btn rp-speed" id="rp-speed" aria-label="Kecepatan" title="Kecepatan">1x</button>
+                <button class="rp-btn" id="rp-end" aria-label="Kembali ke candle terakhir" title="Kembali ke candle terakhir">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <input type="date" id="rp-date-input" tabindex="-1" aria-hidden="true">
+
+    <!-- Garis pilih bar replay -->
+    <div id="rp-line" class="hidden" aria-hidden="true">
+        <div id="rp-knob" aria-label="Geser untuk memilih bar">
+            <svg viewBox="0 0 24 24"><polyline points="9 7 4 12 9 17"/><polyline points="15 7 20 12 15 17"/></svg>
+        </div>
+    </div>
+
+<script src="js/01-chart.js?v=08"></script>
+
+<script src="js/02-replay.js?v=05"></script>
+<script src="js/10-history.js?v=03"></script>
+<script src="js/03-rect.js?v=17"></script>
+<div id="pips-toast" role="status" aria-live="polite"></div>
+
+<!-- Dialog tanda JSON: ringkasan, daftar masalah (JSON vs CSV), hapus / unggah ulang (js/25-json-tanda.js, css/19-json-tanda.css) -->
+<div id="jt-dlg" class="hidden" role="dialog" aria-modal="true" aria-labelledby="jt-title">
+    <div class="jt-card">
+        <h3 id="jt-title">Tanda JSON</h3>
+        <div class="jt-sub" id="jt-sub"></div>
+        <div class="jt-chips" id="jt-chips"></div>
+        <div class="jt-hint" id="jt-hint"></div>
+        <div class="jt-list" id="jt-list"></div>
+        <div class="jt-btns">
+            <button type="button" id="jt-del">Hapus tanda</button>
+            <label for="jsonInput" class="jt-btn" id="jt-re" role="button">Unggah ulang</label>
+            <button type="button" id="jt-close" class="pri">Tutup</button>
+        </div>
+    </div>
+</div>
+
+<!-- Halaman statistik (switch Kotak | Posisi) -->
+<div id="bt-page" class="hidden" role="dialog" aria-label="Statistik">
+    <div class="btp-head">
+        <button id="btp-back" aria-label="Kembali" title="Kembali">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <h2>Statistik</h2>
+        <div class="btp-sw" role="group" aria-label="Ganti halaman">
+            <button type="button" id="btp-s1" class="on" aria-pressed="true">Kotak</button>
+            <button type="button" id="btp-s2" aria-pressed="false">Posisi</button>
+        </div>
+    </div>
+    <!-- Halaman Kotak: diisi 06-backtest.js -->
+    <div class="btp-body" id="btp-body"></div>
+
+    <!-- Halaman Posisi (Buy/Sell): diisi js/18-statistik-tampil.js (hitungan di js/17-statistik-hitung.js) -->
+    <div class="btp-body hidden" id="btp-pos">
+        <div class="ps-wrap" id="ps-wrap"></div>
+    </div>
+</div>
+
+<!-- Halaman pengaturan rectangle -->
+<div id="rs-page" class="hidden" role="dialog" aria-label="Pengaturan rectangle">
+    <div class="rs-head">
+        <button id="rs-back" aria-label="Kembali" title="Kembali">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><polyline points="12 19 5 12 12 5"/></svg>
+        </button>
+        <h2 id="rs-title">Rectangle</h2>
+        <button id="rs-save">SIMPAN</button>
+    </div>
+    <div class="rs-body">
+        <div class="rs-inner">
+            <section class="rs-col par">
+                <h3 class="rs-sec">PARAMETER</h3>
+                <div class="rs-row">
+                    <label class="rs-lb" for="rs-name">Nama</label>
+                    <input id="rs-name" class="rs-in rs-name" type="text" maxlength="40" autocomplete="off" spellcheck="false">
+                </div>
+                <div class="rs-row">
+                    <span class="rs-lb">Point 1</span>
+                    <div class="rs-pt">
+                        <div class="rs-val rs-date" id="rs-d1" role="button" tabindex="0"></div>
+                        <input id="rs-p1" class="rs-in rs-price" type="number" step="any" inputmode="decimal" aria-label="Harga point 1">
+                    </div>
+                </div>
+                <div class="rs-row">
+                    <span class="rs-lb">Point 2</span>
+                    <div class="rs-pt">
+                        <div class="rs-val rs-date" id="rs-d2" role="button" tabindex="0"></div>
+                        <input id="rs-p2" class="rs-in rs-price" type="number" step="any" inputmode="decimal" aria-label="Harga point 2">
+                    </div>
+                </div>
+                <div class="rs-row rs-click" id="rs-fill-row">
+                    <span class="rs-lb">Isi</span>
+                    <div class="rs-chk" id="rs-chk" role="checkbox" aria-checked="true" tabindex="0">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="5 12.5 10 17.5 19 7"/></svg>
+                    </div>
+                </div>
+            </section>
+
+            <section class="rs-col sty">
+                <h3 class="rs-sec">GAYA</h3>
+                <div class="rs-prevbox"><div class="rs-prev" id="rs-prev"></div></div>
+                <div class="rs-tools" id="rs-tools">
+                    <div class="rs-dot" id="rs-dot" role="button" tabindex="0" aria-label="Warna"></div>
+                    <div class="rs-slider" id="rs-slider" aria-label="Ketebalan border"><i></i><b></b></div>
+                    <span class="rs-pct" id="rs-pct">1.5px</span>
+                </div>
+                <div class="rs-seg" id="rs-seg">
+                    <div class="dash" data-ls="dashed"><span></span></div>
+                    <div class="dots" data-ls="dotted"><span></span></div>
+                    <div class="sol on" data-ls="solid"><span></span></div>
+                </div>
+            </section>
+        </div>
+    </div>
+    <input type="date" id="rs-date-input" tabindex="-1" aria-hidden="true">
+</div>
+
+<!-- Halaman pengaturan posisi (tahap 1: tampilan saja, belum ada logika) -->
+<div id="pm-page" class="hidden" role="dialog" aria-label="Pengaturan Long Position">
+    <div class="rs-head">
+        <button id="pm-back" aria-label="Kembali" title="Kembali">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><polyline points="12 19 5 12 12 5"/></svg>
+        </button>
+        <h2>Long Position</h2>
+        <button id="pm-save">SIMPAN</button>
+    </div>
+    <div class="rs-body">
+        <div class="rs-inner">
+            <section class="rs-col par">
+                <h3 class="rs-sec">PRESISI</h3>
+                <div class="rs-row">
+                    <label class="rs-lb" for="pm-en">Entry</label>
+                    <div class="pm-fld"><input id="pm-en" class="rs-in rs-price" type="number" step="any" inputmode="decimal" value="1.08500"></div>
+                </div>
+                <div class="rs-row">
+                    <label class="rs-lb" for="pm-tp">TP</label>
+                    <div class="pm-fld"><input id="pm-tp" class="rs-in rs-price" type="number" step="any" inputmode="decimal" value="1.08750"></div>
+                </div>
+                <div class="rs-row">
+                    <label class="rs-lb" for="pm-sl">SL</label>
+                    <div class="pm-fld"><input id="pm-sl" class="rs-in rs-price" type="number" step="any" inputmode="decimal" value="1.08350"></div>
+                </div>
+                <div class="rs-row">
+                    <label class="rs-lb" for="pm-rr">RR</label>
+                    <div class="pm-fld"><span class="pm-unit">1 :</span><input id="pm-rr" class="rs-in rs-price" type="number" step="any" inputmode="decimal" value="1.67"></div>
+                </div>
+            </section>
+
+            <section class="rs-col par">
+                <h3 class="rs-sec">PARAMETER</h3>
+                <div class="rs-row">
+                    <label class="rs-lb" for="pm-pip">Pips</label>
+                    <div class="pm-fld"><input id="pm-pip" class="rs-in rs-price" type="number" step="any" inputmode="decimal" value="0.0001"></div>
+                </div>
+                <div class="rs-row">
+                    <label class="rs-lb" for="pm-tpp">Jarak TP</label>
+                    <div class="pm-fld"><span class="pm-unit">pips</span><input id="pm-tpp" class="rs-in rs-price" type="number" step="any" inputmode="decimal" value="25.0"></div>
+                </div>
+                <div class="rs-row">
+                    <label class="rs-lb" for="pm-slp">Jarak SL</label>
+                    <div class="pm-fld"><span class="pm-unit">pips</span><input id="pm-slp" class="rs-in rs-price" type="number" step="any" inputmode="decimal" value="15.0"></div>
+                </div>
+                <div class="rs-row">
+                    <span class="rs-lb">Candle masuk</span>
+                    <div class="pm-sw" role="group" aria-label="SL di candle masuk">
+                        <button type="button" id="pm-kz0" class="on" aria-pressed="true">Default</button>
+                        <button type="button" id="pm-kz1" aria-pressed="false">Kustom</button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="rs-col sty">
+                <h3 class="rs-sec">GAYA</h3>
+                <div class="rs-row">
+                    <span class="rs-lb">Warna TP</span>
+                    <div class="rs-dot" id="pm-dot-tp" role="button" tabindex="0" aria-label="Warna TP" style="background:#10b981"></div>
+                </div>
+                <div class="rs-row">
+                    <span class="rs-lb">Warna SL</span>
+                    <div class="rs-dot" id="pm-dot-sl" role="button" tabindex="0" aria-label="Warna SL" style="background:#ef4444"></div>
+                </div>
+                <div class="rs-row">
+                    <span class="rs-lb">Border</span>
+                    <div class="pm-bd">
+                        <div class="rs-slider" id="pm-bd" aria-label="Ketebalan border"><u></u><i style="left:calc(10px + (100% - 20px) * 0.25)"></i><i style="left:calc(10px + (100% - 20px) * 0.5)"></i><i style="left:calc(10px + (100% - 20px) * 0.75)"></i><i style="left:calc(10px + (100% - 20px) * 1.0)"></i><b style="left:calc(10px + (100% - 20px) * 0.0)"></b></div>
+                        <span class="rs-pct">1px</span>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+</div>
+
+<!-- Halaman pengaturan garis horizontal (js/24-hline-modal.js, css/18-hline-modal.css) -->
+<div id="hm-page" class="hidden" role="dialog" aria-label="Pengaturan Garis Horizontal">
+    <div class="rs-head">
+        <button id="hm-back" aria-label="Kembali" title="Kembali">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><polyline points="12 19 5 12 12 5"/></svg>
+        </button>
+        <h2>Garis Horizontal</h2>
+        <button id="hm-save">SIMPAN</button>
+    </div>
+    <div class="rs-body">
+        <div class="rs-inner">
+            <section class="rs-col par">
+                <h3 class="rs-sec">PRESISI</h3>
+                <div class="rs-row">
+                    <label class="rs-lb" for="hm-pr">Harga</label>
+                    <div class="pm-fld"><input id="hm-pr" class="rs-in rs-price" type="number" step="any" inputmode="decimal" value="1.08500"></div>
+                </div>
+            </section>
+
+            <section class="rs-col sty">
+                <h3 class="rs-sec">GAYA</h3>
+                <div class="rs-row">
+                    <span class="rs-lb">Warna</span>
+                    <div class="rs-dot" id="hm-dot" role="button" tabindex="0" aria-label="Warna garis" style="background:#10b981"></div>
+                </div>
+                <div class="rs-row">
+                    <span class="rs-lb">Ketebalan</span>
+                    <div class="pm-bd">
+                        <div class="rs-slider" id="hm-bd" aria-label="Ketebalan garis"><u></u></div>
+                        <span class="rs-pct">1px</span>
+                    </div>
+                </div>
+                <div class="rs-row">
+                    <span class="rs-lb">Gaya garis</span>
+                    <div class="pm-sw" role="group" aria-label="Gaya garis">
+                        <button type="button" id="hm-s0" class="on" aria-pressed="true">Solid</button>
+                        <button type="button" id="hm-s1" aria-pressed="false">Putus</button>
+                        <button type="button" id="hm-s2" aria-pressed="false">Titik</button>
+                    </div>
+                </div>
+                <div class="rs-row">
+                    <span class="rs-lb">Label harga</span>
+                    <div class="pm-sw" role="group" aria-label="Label harga di skala kanan">
+                        <button type="button" id="hm-lb1" class="on" aria-pressed="true">Tampil</button>
+                        <button type="button" id="hm-lb0" aria-pressed="false">Sembunyi</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+</div>
+
+<!-- Popup daftar indikator (baris + toggle on/off; sentuh simbol = pengaturan): js/20-indikator.js, css/15-indikator.css -->
+<div id="ind-pop" class="hidden">
+    <div class="ind-card" role="dialog" aria-modal="true" aria-label="Indikator">
+        <div class="ind-head">
+            <h2>Indikator</h2>
+            <button type="button" id="ind-close" aria-label="Tutup" title="Tutup">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            </button>
+        </div>
+        <div class="ind-list" id="ind-list">
+            <div class="ind-row" data-ind="grid">
+                <button type="button" class="ind-ic" data-set="grid" aria-label="Pengaturan Grid" title="Pengaturan Grid"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="1"/><path d="M4 9.33h16M4 14.67h16M9.33 4v16M14.67 4v16"/></svg></button>
+                <span class="ind-nm">Grid</span>
+                <button type="button" class="ind-sw" role="switch" aria-checked="false" aria-label="Grid aktif"><i></i></button>
+            </div>
+            <div class="ind-row" data-ind="snr">
+                <button type="button" class="ind-ic" data-set="snr" aria-label="Pengaturan SnR" title="Pengaturan SnR"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 18h18"/><polyline points="5 14 9 10 12 13 16 9 19 11"/></svg></button>
+                <span class="ind-nm">SnR</span>
+                <button type="button" class="ind-sw" role="switch" aria-checked="false" aria-label="SnR aktif"><i></i></button>
+            </div>
+            <div class="ind-row" data-ind="supertrend">
+                <button type="button" class="ind-ic" data-set="supertrend" aria-label="Pengaturan Supertrend" title="Pengaturan Supertrend"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="3 17 8 17 8 12 13 12 13 7 21 7"/></svg></button>
+                <span class="ind-nm">Supertrend</span>
+                <button type="button" class="ind-sw" role="switch" aria-checked="false" aria-label="Supertrend aktif"><i></i></button>
+            </div>
+            <div class="ind-row" data-ind="rsi">
+                <button type="button" class="ind-ic" data-set="rsi" aria-label="Pengaturan RSI" title="Pengaturan RSI"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="3 12 7 12 10 4 14 20 17 12 21 12"/></svg></button>
+                <span class="ind-nm">RSI</span>
+                <button type="button" class="ind-sw" role="switch" aria-checked="false" aria-label="RSI aktif"><i></i></button>
+            </div>
+            <div class="ind-row" data-ind="macd">
+                <button type="button" class="ind-ic" data-set="macd" aria-label="Pengaturan MACD" title="Pengaturan MACD"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 20v-6M10 20V8M14 20v-8M18 20V5"/></svg></button>
+                <span class="ind-nm">MACD</span>
+                <button type="button" class="ind-sw" role="switch" aria-checked="false" aria-label="MACD aktif"><i></i></button>
+            </div>
+            <div class="ind-row" data-ind="bb">
+                <button type="button" class="ind-ic" data-set="bb" aria-label="Pengaturan Bollinger Bands" title="Pengaturan Bollinger Bands"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8c4-3 6 3 9 0s5-3 9 0"/><path d="M3 16c4-3 6 3 9 0s5-3 9 0"/><path d="M3 12h18" stroke-dasharray="2 3"/></svg></button>
+                <span class="ind-nm">Bollinger Bands</span>
+                <button type="button" class="ind-sw" role="switch" aria-checked="false" aria-label="Bollinger Bands aktif"><i></i></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Halaman pengaturan Grid (garis di chart: js/22-grid-garis.js): js/21-grid.js, css/16-grid.css -->
+<div id="gr-page" class="hidden" role="dialog" aria-label="Pengaturan Grid">
+    <div class="gr-head">
+        <button id="gr-back" aria-label="Kembali" title="Kembali">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><polyline points="12 19 5 12 12 5"/></svg>
+        </button>
+        <h2>Grid</h2>
+        <button id="gr-save">SIMPAN</button>
+    </div>
+    <div class="gr-body">
+        <div class="gr-inner">
+            <h3 class="gr-sec">STATUS</h3>
+            <div class="gr-row"><span class="gr-lb">Grid aktif</span><div class="gr-sw on" id="gr-sw" role="switch" aria-checked="true" aria-label="Grid aktif" tabindex="0"></div></div>
+
+            <h3 class="gr-sec gap">PARAMETER</h3>
+            <div class="gr-grp" id="gr-grp">
+                <div class="gr-seg" id="gr-mode" data-m="koor">
+                    <div class="on" data-m="koor">Koordinat</div>
+                    <div data-m="pips">Pips</div>
+                </div>
+
+                <div class="gr-stack">
+                    <p class="gr-hint" data-pane="koor">Jarak antar garis diambil dari selisih Koordinat 1 dan 2.</p>
+                    <p class="gr-hint inv" data-pane="pips">Garis digambar ke atas dan bawah dari titik tengah, tiap sekian pips.</p>
+                </div>
+
+                <div class="gr-stack">
+                    <div class="gr-pane-top" data-pane="koor">
+                        <div class="gr-row"><span class="gr-lb">Koordinat 1</span><input class="gr-in" type="number" step="any" inputmode="decimal" value="2600.00" aria-label="Koordinat 1"></div>
+                        <div class="gr-row"><span class="gr-lb">Koordinat 2</span><input class="gr-in" type="number" step="any" inputmode="decimal" value="2605.00" aria-label="Koordinat 2"></div>
+                    </div>
+                    <div class="gr-pane-top inv" data-pane="pips">
+                        <div class="gr-row"><span class="gr-lb">Titik tengah</span><input class="gr-in" type="number" step="any" inputmode="decimal" value="2625.00" aria-label="Titik tengah"></div>
+                        <div class="gr-row"><span class="gr-lb">Jarak per garis</span><div class="gr-unit"><span>pips</span><input class="gr-in sm" type="number" step="any" inputmode="decimal" value="10" aria-label="Jarak per garis (pips)"></div></div>
+                    </div>
+                </div>
+
+                <div class="gr-row"><span class="gr-lb">Jumlah garis</span><input class="gr-in sm" type="number" min="2" step="1" inputmode="numeric" value="50" aria-label="Jumlah garis"></div>
+            </div>
+
+            <h3 class="gr-sec gap">GARIS</h3>
+            <div class="gr-tools">
+                <div class="gr-dot" id="gr-dot" role="button" tabindex="0" aria-label="Warna"></div>
+                <div class="gr-slider" id="gr-th" aria-label="Ketebalan garis"></div>
+                <span class="gr-pct" id="gr-pct">1px</span>
+            </div>
+            <div class="gr-seg gr-ls" id="gr-ls">
+                <div data-ls="dashed"><span></span></div>
+                <div data-ls="dotted"><span></span></div>
+                <div class="on" data-ls="solid"><span></span></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Halaman pengaturan SnR (tampilan + fractal sudah tersambung): js/27-snr-halaman.js, css/20-snr-halaman.css -->
+<div id="sn-page" class="hidden" role="dialog" aria-label="Pengaturan SnR">
+    <div class="sn-head">
+        <button id="sn-back" aria-label="Kembali" title="Kembali">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><polyline points="12 19 5 12 12 5"/></svg>
+        </button>
+        <h2>SnR</h2>
+        <button id="sn-save">SIMPAN</button>
+    </div>
+    <div class="sn-body">
+        <div class="sn-inner">
+            <h3 class="sn-sec">FRACTAL</h3>
+            <div class="sn-card">
+                <div class="sn-row">
+                    <div class="sn-txt"><span class="sn-lb">Candle kiri &amp; kanan</span><span class="sn-sub" id="sn-fr-sub">Total 5 candle per fractal</span></div>
+                    <div class="sn-step">
+                        <button type="button" id="sn-fr-min" aria-label="Kurangi">&minus;</button>
+                        <input id="sn-fr" type="number" min="1" step="1" inputmode="numeric" value="2" autocomplete="off" aria-label="Jumlah candle kiri dan kanan fractal">
+                        <button type="button" id="sn-fr-plus" aria-label="Tambah">+</button>
+                    </div>
+                </div>
+            </div>
+            <p class="sn-hint">Isi angka bebas (minimal 1). Makin besar, level makin sedikit tapi lebih kuat.</p>
+
+            <h3 class="sn-sec">LEVEL</h3>
+            <div class="sn-card">
+                <div class="sn-row" id="sn-row-r">
+                    <div class="sn-dot" id="sn-dot-r" role="button" tabindex="0" aria-label="Warna Resistance"></div>
+                    <span class="sn-lb">Resistance</span>
+                    <div class="sn-sw on" id="sn-sw-r" role="switch" aria-checked="true" aria-label="Tampilkan Resistance" tabindex="0"></div>
+                </div>
+                <div class="sn-row" id="sn-row-s">
+                    <div class="sn-dot" id="sn-dot-s" role="button" tabindex="0" aria-label="Warna Support"></div>
+                    <span class="sn-lb">Support</span>
+                    <div class="sn-sw on" id="sn-sw-s" role="switch" aria-checked="true" aria-label="Tampilkan Support" tabindex="0"></div>
+                </div>
+            </div>
+
+            <h3 class="sn-sec">TAMPILAN</h3>
+            <div class="sn-card">
+                <div class="sn-row">
+                    <span class="sn-lb">Bentuk</span>
+                    <div class="sn-seg" id="sn-bt" data-i="0" role="radiogroup" aria-label="Bentuk tampilan">
+                        <div class="on" data-bt="titik" role="radio" aria-checked="true"><i class="sn-ic-titik"></i>Titik</div>
+                        <div data-bt="garis" role="radio" aria-checked="false"><i class="sn-ic-garis"></i>Garis</div>
+                    </div>
+                </div>
+                <div class="sn-row">
+                    <span class="sn-lb" id="sn-sz-lb">Ukuran titik</span>
+                    <div class="sn-slider" id="sn-sz" aria-label="Ukuran"></div>
+                    <span class="sn-pct" id="sn-sz-pct">2px</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Tombol pojok: hanya muncul saat layar penuh + landscape -->
+<button id="fs-corner" aria-label="Tampilkan menu" aria-expanded="false" title="Menu">
+    <svg id="fsc-open" viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>
+    <svg id="fsc-close" class="hidden" viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 6 9 12 15 18"/></svg>
+</button>
+
+<script src="js/04-fullscreen.js?v=05"></script>
+<script src="js/05-fs-landscape.js?v=05"></script>
+<script src="js/06-backtest.js?v=06"></script>
+<script src="js/07-rect-modal.js?v=05"></script>
+<script src="js/08-color-picker.js?v=05"></script>
+<script src="js/09-csv.js?v=15"></script>
+<script src="js/13-position-proyeksi.js?v=08"></script>
+<script src="js/11-position.js?v=22"></script>
+<script src="js/11a-position-gambar.js?v=03"></script>
+<script src="js/11b-position-interaksi.js?v=05"></script>
+<script src="js/11c-position-toolbar.js?v=03"></script>
+<script src="js/12-position-modal.js?v=07"></script>
+<script src="js/16-statistik.js?v=02"></script>
+<script src="js/17-statistik-hitung.js?v=04"></script>
+<script src="js/18-statistik-tampil.js?v=02"></script>
+<script src="js/19-statistik-csv.js?v=05"></script>
+<script src="js/20-indikator.js?v=02"></script>
+<script src="js/21-grid.js?v=04"></script>
+<script src="js/22-grid-garis.js?v=03"></script>
+<script src="js/23-hline.js?v=08"></script>
+<script src="js/24-hline-modal.js?v=01"></script>
+<script src="js/25-json-tanda.js?v=01"></script>
+<script src="js/26-snr.js?v=05"></script>
+<script src="js/27-snr-halaman.js?v=04"></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+/* ============ TOAST KECIL (pesan singkat) ============ */
+#pips-toast { position: fixed; left: 50%; top: calc(var(--bar-h) + 12px); transform: translate(-50%, -6px); max-width: calc(100vw - 32px); padding: 9px 14px; border-radius: 10px; background: #18231e; border: 1px solid rgba(52,211,153,.22); box-shadow: 0 8px 24px rgba(0,0,0,.55); color: var(--text); font-size: 12px; font-weight: 600; text-align: center; opacity: 0; pointer-events: none; z-index: 60; transition: opacity .2s ease, transform .2s ease; }
+#pips-toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* ============ LAYAR PENUH + LANDSCAPE: bar atas hilang, menu objek jadi sidebar kiri ============ */
+#fs-corner { position: fixed; left: 0; top: 50%; width: 16px; height: 52px; margin-top: -26px; display: none; align-items: center; justify-content: center; padding: 0; border-radius: 0 10px 10px 0; background: rgba(24,35,30,.88); border: 1px solid rgba(52,211,153,.22); border-left: 0; color: var(--emerald-soft); cursor: pointer; outline: none; z-index: 40; -webkit-tap-highlight-color: transparent; touch-action: manipulation; transition: left .2s cubic-bezier(0.16, 1, 0.3, 1), background .15s ease; }
+#fs-corner::before { content: ''; position: absolute; inset: -8px -12px -8px 0; }
+#fs-corner:active { background: rgba(24,35,30,.95); }
+#fs-corner svg { width: 12px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+body.fs-land #fs-corner { display: flex; }
+body.fs-land.fs-bar-open #fs-corner { left: 48px; }
+
+/* Tombol keluar layar penuh & garis pemisah: hanya ada di sidebar */
+#sub-bar .fs-exit-btn, #sub-bar .fs-side-sekat { display: none; }
+#sub-bar .fs-exit-btn { align-items: center; justify-content: center; flex-shrink: 0; width: 38px; height: 38px; padding: 0; border: 0; border-radius: 8px; background: transparent; color: var(--icon); cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; transition: background .15s ease, color .15s ease; touch-action: manipulation; }
+#sub-bar .fs-exit-btn:active { background: var(--press); color: var(--text); }
+#sub-bar .fs-exit-btn:focus-visible { outline: 2px solid var(--emerald-soft); outline-offset: -2px; }
+#sub-bar .fs-exit-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+#sub-bar .fs-side-sekat { width: 22px; height: 1px; background: var(--line); margin: 6px 0; flex-shrink: 0; }
+@media (hover: hover) { #sub-bar .fs-exit-btn:hover { background: var(--hover); color: var(--text); } }
+
+/* Chart mengisi seluruh layar; bar atas tidak dipakai */
+body.fs-land #chartWrap { top: 0; height: 100%; }
+body.fs-land #top-bar { display: none; }
+/* Menu objek -> sidebar kiri (menimpa chart, muncul lewat tombol pojok) */
+body.fs-land #sub-bar { z-index: 35; top: 0; left: 0; width: 48px; height: 100%; flex-direction: column; justify-content: flex-start; align-items: center; padding: 8px 4px; gap: 4px; overflow-x: hidden; overflow-y: auto; border-bottom: 0; border-right: 1px solid var(--line); transform: translateX(-100%); opacity: 0; pointer-events: none; transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.15s ease; }
+body.fs-land.fs-bar-open #sub-bar { transform: translateX(0); opacity: 1; pointer-events: auto; }
+body.fs-land #sub-bar .tool-btn, body.fs-land #sub-bar .bt-act { width: 38px; height: 38px; }
+body.fs-land #sub-bar .fs-exit-btn { display: flex; }
+body.fs-land #sub-bar .fs-side-sekat { display: block; }
+

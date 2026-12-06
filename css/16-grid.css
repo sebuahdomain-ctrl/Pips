@@ -1,0 +1,78 @@
+/* ================================================================
+   HALAMAN PENGATURAN GRID (tampilan saja): dibuka dari kartu Grid di popup Indikator.
+   Semua kelas berawalan "gr-" dan dibatasi #gr-page. Logika buka/tutup + interaksi tampilan di js/21-grid.js.
+   z-index 73 (di atas popup indikator 72).
+================================================================ */
+#gr-page { --gc: #10b981; position: fixed; inset: 0; z-index: 73; display: flex; flex-direction: column; background: var(--bg-deep); color: var(--text); user-select: none; -webkit-user-select: none; }
+#gr-page.hidden { display: none !important; }
+#gr-page .gr-head { flex: 0 0 auto; height: 52px; display: flex; align-items: center; gap: 6px; padding: 0 10px; background: var(--bg-panel); border-bottom: 1px solid var(--line); }
+#gr-back { flex: 0 0 auto; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; padding: 0; border: 0; border-radius: 10px; background: transparent; color: var(--icon); cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; }
+#gr-back:active { background: var(--press); color: var(--text); }
+#gr-back:focus-visible, #gr-save:focus-visible { outline: 2px solid var(--emerald-soft); outline-offset: -2px; }
+#gr-back svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+#gr-page .gr-head h2 { flex: 1 1 auto; min-width: 0; margin: 0; font-size: 16px; font-weight: 700; }
+#gr-save { flex: 0 0 auto; height: 36px; padding: 0 14px; border: 0; border-radius: 10px; background: transparent; color: var(--emerald-soft); font: inherit; font-size: 13px; font-weight: 700; letter-spacing: .05em; cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; }
+#gr-save:active { background: var(--press); }
+
+#gr-page .gr-body { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; overflow-y: auto; touch-action: pan-y; -webkit-overflow-scrolling: touch; }
+#gr-page .gr-inner { flex: 1 0 auto; width: 100%; max-width: 520px; margin: 0 auto; display: flex; flex-direction: column; padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
+#gr-page .gr-sec { margin: 0; padding: 14px 16px 8px; font-size: 12px; font-weight: 700; letter-spacing: .06em; color: var(--emerald-soft); border-bottom: 1px solid var(--line); }
+#gr-page .gr-sec.gap { margin-top: 8px; }
+
+#gr-page .gr-row { flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 52px; padding: 0 16px; border-bottom: 1px solid var(--line); }
+#gr-page .gr-lb { font-size: 14px; font-weight: 500; color: var(--silver-muted); }
+#gr-page input { user-select: text; -webkit-user-select: text; }
+#gr-page .gr-in { height: 38px; width: 112px; min-width: 0; background: #121c18; border: 1px solid var(--line); border-radius: 10px; color: var(--text); font: inherit; font-size: 14px; font-weight: 500; padding: 0 12px; text-align: right; outline: none; -moz-appearance: textfield; }
+#gr-page .gr-in::-webkit-outer-spin-button, #gr-page .gr-in::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+#gr-page .gr-in:focus { border-color: var(--emerald-primary); }
+#gr-page .gr-in.sm { width: 84px; }
+#gr-page .gr-unit { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--silver-muted); }
+
+/* switch aktif / mati */
+#gr-page .gr-sw { position: relative; flex: 0 0 auto; width: 46px; height: 26px; border-radius: 13px; background: #26332d; cursor: pointer; transition: .15s; outline: none; }
+#gr-page .gr-sw::after { content: ''; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #9db0a7; transition: .15s; }
+#gr-page .gr-sw.on { background: var(--emerald-primary); }
+#gr-page .gr-sw.on::after { left: 23px; background: #04140d; }
+#gr-page .gr-sw:focus-visible { outline: 2px solid var(--emerald-soft); outline-offset: 2px; }
+
+/* pilihan mode: kotak penanda aktif meluncur */
+#gr-page .gr-seg { position: relative; flex: 0 0 auto; display: flex; margin: 14px 16px 0; padding: 4px; gap: 4px; border-radius: 12px; background: #121c18; }
+#gr-page .gr-seg > div { position: relative; flex: 1 1 0; height: 40px; display: flex; align-items: center; justify-content: center; border-radius: 9px; border: 1px solid transparent; font-size: 14px; font-weight: 600; color: var(--silver-muted); cursor: pointer; transition: color .25s ease; }
+#gr-page .gr-seg > div.on { color: var(--emerald-soft); }
+#gr-ls > div.on { background: var(--bg-deep); border-color: var(--line); }
+#gr-mode::before { content: ''; position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 12px) / 2); border-radius: 9px; background: var(--bg-deep); border: 1px solid var(--line); transition: transform .25s ease; }
+#gr-mode[data-m="pips"]::before { transform: translateX(calc(100% + 4px)); }
+#gr-page .gr-hint { margin: 8px 16px 10px; font-size: 12px; line-height: 1.5; color: #6f7f78; }
+
+/* kelompok parameter: meredup kalau Grid mati */
+#gr-page .gr-grp { transition: opacity .15s; }
+#gr-page .gr-grp.off { opacity: .4; pointer-events: none; }
+
+/* dua blok mode ditumpuk: tinggi tetap (statis), isi geser + pudar saat ganti mode */
+#gr-page .gr-stack { display: grid; overflow: hidden; }
+#gr-page .gr-stack > * { grid-area: 1 / 1; transition: opacity .25s ease, transform .25s ease, visibility 0s; }
+#gr-page .gr-stack > .inv { visibility: hidden; pointer-events: none; opacity: 0; transition: opacity .25s ease, transform .25s ease, visibility 0s linear .25s; }
+#gr-page .gr-stack > .inv[data-pane="koor"] { transform: translateX(-28px); }
+#gr-page .gr-stack > .inv[data-pane="pips"] { transform: translateX(28px); }
+#gr-page .gr-pane-top { border-top: 1px solid var(--line); }
+
+/* gaya garis: warna + ketebalan + jenis garis (sama seperti pengaturan rectangle) */
+#gr-page .gr-tools { display: flex; align-items: center; gap: 14px; padding: 18px 16px 0; }
+#gr-page .gr-dot { position: relative; flex: 0 0 auto; width: 32px; height: 32px; border-radius: 50%; background: var(--gc); border: 2px solid #9db0a7; box-sizing: border-box; cursor: pointer; overflow: hidden; }
+#gr-page .gr-dot { outline: none; -webkit-tap-highlight-color: transparent; }
+#gr-page .gr-dot:focus-visible { outline: 2px solid var(--emerald-soft); outline-offset: 2px; }
+#gr-page .gr-slider { position: relative; flex: 1 1 auto; height: 32px; touch-action: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+#gr-page .gr-slider::before { content: ''; position: absolute; inset: -10px 0; }
+#gr-page .gr-slider u { position: absolute; left: 10px; right: 10px; top: 50%; height: 3px; margin-top: -1.5px; border-radius: 2px; background: var(--emerald-primary); }
+#gr-page .gr-slider i { position: absolute; top: 50%; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%; background: var(--emerald-primary); }
+#gr-page .gr-slider b { position: absolute; top: 50%; width: 6px; height: 28px; margin: -14px 0 0 -3px; border-radius: 3px; background: var(--emerald-primary); }
+#gr-page .gr-pct { flex: 0 0 auto; width: 48px; text-align: right; font-size: 14px; font-weight: 600; color: var(--silver-muted); }
+#gr-page .gr-ls > div { height: 48px; }
+#gr-page .gr-ls span { display: block; width: 48px; border-top: 2px solid #6f7f78; }
+#gr-page .gr-ls .on span { border-top-color: #fff; }
+#gr-page .gr-ls [data-ls="dashed"] span { border-top-style: dashed; }
+#gr-page .gr-ls [data-ls="dotted"] span { border-top-style: dotted; }
+
+@media (prefers-reduced-motion: reduce) {
+  #gr-page .gr-stack > *, #gr-mode::before, #gr-page .gr-seg > div { transition: none !important; }
+}

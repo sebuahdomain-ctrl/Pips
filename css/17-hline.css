@@ -1,0 +1,75 @@
+/* ============================================================
+   Garis horizontal manual (v66) — js/23-hline.js
+   Zona gambar #hl-draw, zona geser #hline-hit, handle #hline-handle, crosshair vertikal #hl-vx
+   (nama #hline-hit & #hline-handle sudah dipakai css/02-replay.css untuk mematikan sentuhan saat memilih bar replay)
+   ============================================================ */
+
+/* HL-CSS-1: zona gambar (tampil saat tombol Garis horizontal menyala; ketuk sekali = garis jadi) */
+#hl-draw {
+    position: absolute; left: 0; top: 0; display: none; z-index: 4;
+    touch-action: none; cursor: crosshair; user-select: none; -webkit-user-select: none;
+}
+
+/* HL-CSS-1b (v77): crosshair saat menggambar — disalin dari POS-CSS-2/4 (css/11-position.css), id diganti #hl-draw */
+#hl-draw .lg-v, #hl-draw .lg-h { position: absolute; left: 0; top: 0; pointer-events: none; will-change: transform; }
+#hl-draw .lg-v { width: 0; height: 100%; border-left: 1px dashed #5f7a6e; }
+#hl-draw .lg-h { height: 0; width: 100%; border-top: 1px dashed #5f7a6e; }
+#hl-draw .lg-p, #hl-draw .lg-t { position: absolute; left: 0; top: 0; pointer-events: none; white-space: nowrap; font: 600 11px/1 'Plus Jakarta Sans', system-ui, sans-serif; color: #e6efe9; background: #0f5f47; padding: 4px 6px; border-radius: 3px; will-change: transform; }
+#hl-draw .lg-p { margin-top: -9px; padding: 4px 5px; }
+#hl-draw .lg-d { position: absolute; left: 0; top: 0; width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; background: #10b981; pointer-events: none; will-change: transform; }
+
+/* HL-CSS-2: zona geser garis terpilih (tinggi diatur JS = 2 x toleransi sentuh, lebar = selebar chart) */
+#hline-hit {
+    position: absolute; left: 0; top: 0; display: none; z-index: 4;
+    touch-action: none; cursor: ns-resize; user-select: none; -webkit-user-select: none;
+}
+
+/* HL-CSS-3: handle (satu titik di kanan). Area sentuh 36 px, titik tampak 12 px, pusatnya tepat di titik garis */
+#hline-handle {
+    position: absolute; left: -18px; top: -18px; width: 36px; height: 36px; display: none; z-index: 5;
+    touch-action: none; cursor: ns-resize; -webkit-tap-highlight-color: transparent;
+    user-select: none; -webkit-user-select: none; will-change: transform;
+}
+#hline-handle::before {
+    content: ''; position: absolute; left: 12px; top: 12px; width: 12px; height: 12px; box-sizing: border-box;
+    border-radius: 50%; background: #0a0f0d; border: 2px solid #34d399;
+}
+
+/* HL-CSS-4: crosshair vertikal (hanya selama jari menyentuh handle) + label waktu di skala bawah */
+#hl-vx { position: absolute; left: 0; top: 0; display: none; z-index: 5; pointer-events: none; }
+#hl-vx .vl { position: absolute; left: 0; top: 0; width: 0; border-left: 1px dashed #8fa39a; will-change: transform; }
+#hl-vx .lt {
+    position: absolute; left: 0; top: 0; white-space: nowrap; will-change: transform;
+    font: 600 11px/1 'Plus Jakarta Sans', system-ui, sans-serif; color: #e6efe9; background: #0f5f47;
+    padding: 4px 6px; border-radius: 3px;
+}
+
+/* Saat memilih bar replay: semua elemen garis tidak menangkap sentuhan (#hline-hit & #hline-handle juga diatur di 02-replay.css) */
+body.rp-selecting #hl-draw,
+body.rp-selecting #hl-vx { pointer-events: none !important; }
+
+/* HL-CSS-5: panel pengaturan garis (tombol saja, belum ada fungsi) — disalin dari POS-CSS-5, id diganti #hl-tb */
+#hl-tb { position: absolute; z-index: 6; display: none; align-items: center; gap: 4px; height: 44px; box-sizing: border-box; padding: 3px 5px 3px 0; border-radius: 12px; overflow: hidden; background: #18231e; border: 1px solid rgba(52,211,153,.22); box-shadow: 0 8px 24px rgba(0,0,0,.55), 0 0 0 1px rgba(0,0,0,.35); touch-action: none; user-select: none; -webkit-user-select: none; }
+#hl-tb.dragging { border-color: var(--emerald-primary); box-shadow: 0 12px 30px rgba(0,0,0,.65), 0 0 0 1px rgba(0,0,0,.35); }
+#hl-tb .tb-i { width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; flex: 0 0 auto; border: 0; border-radius: 10px; background: transparent; padding: 0; outline: none; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background .15s ease; touch-action: manipulation; }
+#hl-tb .tb-i:active { background: var(--press); }
+@media (hover: hover) { #hl-tb .tb-i:hover { background: var(--hover); } }
+#hl-tb .tb-i:focus-visible { outline: 2px solid var(--emerald-soft); outline-offset: -2px; }
+#hl-tb svg { width: 18px; height: 18px; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+/* Pegangan geser: kolom di kiri, dipisah garis tipis (mirip bar replay) */
+#hl-tb .g { width: 24px; height: 36px; border-radius: 0; background: transparent; cursor: grab; touch-action: none; }
+#hl-tb .g:active, #hl-tb .g:hover { background: transparent; }
+#hl-tb.dragging .g { cursor: grabbing; }
+#hl-tb .g svg { width: 14px; height: 20px; fill: #6f8a7e; stroke: none; }
+#hl-tb.dragging .g svg { fill: var(--emerald-soft); }
+#hl-tb .e svg, #hl-tb .c svg { stroke: var(--emerald-soft); }
+#hl-tb .d svg { stroke: #f05252; }
+
+/* ---- LOCK: tombol kunci objek (gembok terbuka = bebas, tertutup = terkunci) ---- */
+#hl-tb .l svg { stroke: var(--emerald-soft); }
+#hl-tb .l .lk-on { display: none; }
+#hl-tb.locked .l .lk-on { display: block; }
+#hl-tb.locked .l .lk-off { display: none; }
+#hl-tb.locked .l { background: rgba(52,211,153,.16); }
+#hl-tb.locked .l svg { stroke: var(--emerald-primary); }
+#hl-tb.locked .d { opacity: .35; }

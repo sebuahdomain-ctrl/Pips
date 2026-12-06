@@ -1,0 +1,74 @@
+/* ================================================================
+   HALAMAN PENGATURAN SnR (tampilan saja): dibuka dari simbol SnR di popup Indikator.
+   Semua kelas berawalan "sn-" dan dibatasi #sn-page. Interaksi tampilan di js/27-snr-halaman.js.
+   Gaya disamakan dengan halaman Grid (css/16-grid.css). z-index 73 (di atas popup indikator 72, di bawah pemilih warna 75).
+================================================================ */
+#sn-page { --rc: #ff0000; --sc: #0000ff; position: fixed; inset: 0; z-index: 73; display: flex; flex-direction: column; background: var(--bg-deep); color: var(--text); user-select: none; -webkit-user-select: none; }
+#sn-page.hidden { display: none !important; }
+#sn-page .sn-head { flex: 0 0 auto; height: 52px; display: flex; align-items: center; gap: 6px; padding: 0 10px; background: var(--bg-panel); border-bottom: 1px solid var(--line); }
+#sn-back { flex: 0 0 auto; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; padding: 0; border: 0; border-radius: 10px; background: transparent; color: var(--icon); cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; }
+#sn-back:active { background: var(--press); color: var(--text); }
+#sn-back:focus-visible, #sn-save:focus-visible { outline: 2px solid var(--emerald-soft); outline-offset: -2px; }
+#sn-back svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+#sn-page .sn-head h2 { flex: 1 1 auto; min-width: 0; margin: 0; font-size: 16px; font-weight: 700; }
+#sn-save { flex: 0 0 auto; height: 36px; padding: 0 14px; border: 0; border-radius: 10px; background: transparent; color: var(--emerald-soft); font: inherit; font-size: 13px; font-weight: 700; letter-spacing: .05em; cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; }
+#sn-save:active { background: var(--press); }
+
+#sn-page .sn-body { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; overflow-y: auto; touch-action: pan-y; -webkit-overflow-scrolling: touch; }
+#sn-page .sn-inner { flex: 1 0 auto; width: 100%; max-width: 520px; margin: 0 auto; display: flex; flex-direction: column; padding: 8px 16px calc(24px + env(safe-area-inset-bottom, 0px)); }
+#sn-page .sn-sec { margin: 0; padding: 18px 4px 8px; font-size: 11px; font-weight: 700; letter-spacing: .08em; color: var(--emerald-soft); }
+#sn-page .sn-lb { font-size: 14px; font-weight: 600; color: var(--text); }
+#sn-page .sn-sub { font-size: 12px; font-weight: 400; color: #6f7f78; }
+#sn-page .sn-hint { margin: 8px 4px 0; font-size: 12px; line-height: 1.5; color: #6f7f78; }
+
+/* kartu pembungkus tiap bagian */
+#sn-page .sn-card { flex: 0 0 auto; border: 1px solid var(--line); border-radius: 14px; background: var(--bg-panel); overflow: hidden; }
+#sn-page .sn-row { display: flex; align-items: center; gap: 14px; min-height: 58px; padding: 8px 16px; }
+#sn-page .sn-row + .sn-row { border-top: 1px solid var(--line); }
+#sn-page .sn-row > .sn-lb { flex: 1 1 auto; min-width: 0; transition: color .15s; }
+#sn-page .sn-row.off > .sn-lb { color: var(--silver-muted); font-weight: 500; }
+#sn-page .sn-row.off .sn-dot { opacity: .4; }
+#sn-page .sn-txt { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+
+/* bulatan warna */
+#sn-page .sn-dot { position: relative; flex: 0 0 auto; width: 28px; height: 28px; border-radius: 50%; border: 2px solid #9db0a7; box-sizing: border-box; cursor: pointer; overflow: hidden; outline: none; -webkit-tap-highlight-color: transparent; transition: opacity .15s; }
+#sn-page .sn-dot:focus-visible { outline: 2px solid var(--emerald-soft); outline-offset: 2px; }
+#sn-dot-r { background: var(--rc); }
+#sn-dot-s { background: var(--sc); }
+
+/* switch aktif / mati */
+#sn-page .sn-sw { position: relative; flex: 0 0 auto; width: 46px; height: 26px; border-radius: 13px; background: #26332d; cursor: pointer; transition: .15s; outline: none; -webkit-tap-highlight-color: transparent; }
+#sn-page .sn-sw::after { content: ''; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #9db0a7; transition: .15s; }
+#sn-page .sn-sw.on { background: var(--emerald-primary); }
+#sn-page .sn-sw.on::after { left: 23px; background: #04140d; }
+#sn-page .sn-sw:focus-visible { outline: 2px solid var(--emerald-soft); outline-offset: 2px; }
+
+/* input angka fractal: tombol - [angka] + */
+#sn-page .sn-step { flex: 0 0 auto; display: flex; align-items: center; height: 40px; border: 1px solid var(--line); border-radius: 10px; background: #121c18; overflow: hidden; }
+#sn-page .sn-step button { flex: 0 0 auto; width: 40px; height: 100%; padding: 0; border: 0; background: transparent; color: var(--icon); font: inherit; font-size: 20px; line-height: 1; cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; }
+#sn-page .sn-step button:active { background: var(--press); color: var(--text); }
+#sn-page .sn-step input { width: 56px; min-width: 0; height: 100%; padding: 0; border: 0; border-left: 1px solid var(--line); border-right: 1px solid var(--line); border-radius: 0; background: transparent; color: var(--text); font: inherit; font-size: 15px; font-weight: 600; text-align: center; outline: none; user-select: text; -webkit-user-select: text; -moz-appearance: textfield; }
+#sn-page .sn-step input::-webkit-outer-spin-button, #sn-page .sn-step input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+#sn-page .sn-step:focus-within { border-color: var(--emerald-primary); }
+
+/* pilihan Titik | Garis (kotak penanda aktif meluncur, posisi = data-i) */
+#sn-page .sn-seg { position: relative; flex: 0 0 auto; display: flex; padding: 3px; gap: 3px; border-radius: 10px; background: #121c18; --n: 2; }
+#sn-page .sn-seg::before { content: ''; position: absolute; top: 3px; bottom: 3px; left: 3px; width: calc((100% - 6px - (var(--n) - 1) * 3px) / var(--n)); border-radius: 8px; background: var(--bg-deep); border: 1px solid var(--line); box-sizing: border-box; transform: translateX(calc(var(--i, 0) * (100% + 3px))); transition: transform .25s ease; }
+#sn-bt[data-i="1"] { --i: 1; }
+#sn-page .sn-seg > div { position: relative; flex: 0 0 auto; width: 78px; height: 34px; display: flex; align-items: center; justify-content: center; gap: 8px; border-radius: 8px; font-size: 13px; font-weight: 600; color: var(--silver-muted); cursor: pointer; transition: color .25s ease; -webkit-tap-highlight-color: transparent; }
+#sn-page .sn-seg > div.on { color: var(--emerald-soft); }
+#sn-page .sn-ic-titik { display: block; width: 4px; height: 4px; border-radius: 50%; background: currentColor; box-shadow: -7px 0 0 currentColor, 7px 0 0 currentColor; margin: 0 7px 0 8px; }
+#sn-page .sn-ic-garis { display: block; width: 18px; height: 0; border-top: 2px solid currentColor; border-radius: 1px; }
+
+/* slider ukuran 1-4 px */
+#sn-page #sn-sz-lb { flex: 0 0 auto; width: 92px; }
+#sn-page .sn-slider { position: relative; flex: 1 1 auto; height: 32px; touch-action: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+#sn-page .sn-slider::before { content: ''; position: absolute; inset: -10px 0; }
+#sn-page .sn-slider u { position: absolute; left: 10px; right: 10px; top: 50%; height: 3px; margin-top: -1.5px; border-radius: 2px; background: var(--emerald-primary); }
+#sn-page .sn-slider i { position: absolute; top: 50%; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%; background: var(--emerald-primary); }
+#sn-page .sn-slider b { position: absolute; top: 50%; width: 6px; height: 28px; margin: -14px 0 0 -3px; border-radius: 3px; background: var(--emerald-primary); }
+#sn-page .sn-pct { flex: 0 0 auto; width: 36px; text-align: right; font-size: 13px; font-weight: 600; color: var(--silver-muted); }
+
+@media (prefers-reduced-motion: reduce) {
+  #sn-page .sn-seg::before, #sn-page .sn-seg > div, #sn-page .sn-sw, #sn-page .sn-sw::after, #sn-page .sn-dot, #sn-page .sn-row > .sn-lb { transition: none !important; }
+}

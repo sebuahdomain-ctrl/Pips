@@ -1,0 +1,81 @@
+/* ---- RECT-CSS-3: Saat pilih bar replay ---- */
+body.rp-selecting #rect-draw, body.rp-selecting #rect-hit, body.rp-selecting #rect-tb { display: none !important; }
+
+/* ---- RECT-CSS-4: Halaman pengaturan rectangle (pas 1 layar, ukuran nyaman) ---- */
+#rs-page { position: fixed; inset: 0; z-index: 71; display: flex; flex-direction: column; background: var(--bg-deep); color: var(--text); user-select: none; -webkit-user-select: none; }
+.rs-head { flex: 0 0 auto; height: 52px; display: flex; align-items: center; gap: 6px; padding: 0 10px; background: var(--bg-panel); border-bottom: 1px solid var(--line); }
+#rs-back { flex: 0 0 auto; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; padding: 0; border: 0; border-radius: 10px; background: transparent; color: var(--icon); cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; }
+#rs-back:active { background: var(--press); color: var(--text); }
+#rs-back:focus-visible, #rs-save:focus-visible { outline: 2px solid var(--emerald-soft); outline-offset: -2px; }
+#rs-back svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.rs-head h2 { flex: 1 1 auto; min-width: 0; margin: 0; font-size: 16px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#rs-save { flex: 0 0 auto; height: 36px; padding: 0 14px; border: 0; border-radius: 10px; background: transparent; color: var(--emerald-soft); font: inherit; font-size: 13px; font-weight: 700; letter-spacing: .05em; cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; }
+#rs-save:active { background: var(--press); }
+
+/* Badan: isi ditarik penuh setinggi layar; kalau layar sangat pendek baru bisa digulir */
+.rs-body { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; overflow-y: auto; touch-action: pan-y; -webkit-overflow-scrolling: touch; }
+.rs-inner { flex: 1 0 auto; width: 100%; max-width: 520px; margin: 0 auto; display: flex; flex-direction: column; padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
+.rs-col { display: flex; flex-direction: column; }
+.rs-col.par { flex: 0 0 auto; }
+.rs-col.sty { flex: 1 1 auto; margin-top: 8px; }
+.rs-sec { margin: 0; padding: 14px 16px 8px; font-size: 12px; font-weight: 700; letter-spacing: .06em; color: var(--emerald-soft); border-bottom: 1px solid var(--line); }
+
+/* Baris parameter */
+.rs-row { flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; height: clamp(46px, 7vh, 62px); padding: 0 16px; border-bottom: 1px solid var(--line); }
+.rs-lb { font-size: 14px; font-weight: 500; color: var(--silver-muted); flex: 0 0 auto; }
+.rs-val { font-size: 14px; font-weight: 500; color: var(--text); text-align: right; }
+.rs-pt { display: flex; align-items: center; gap: 10px; }
+.rs-date { white-space: nowrap; text-align: right; padding-bottom: 2px; border-bottom: 1px dashed var(--icon); cursor: pointer; }
+.rs-date:focus-visible { outline: 2px solid var(--emerald-soft); outline-offset: 2px; }
+.rs-click { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.rs-chk { width: 24px; height: 24px; border-radius: 6px; box-sizing: border-box; background: var(--emerald-primary); display: flex; align-items: center; justify-content: center; outline: none; }
+.rs-chk svg { width: 14px; height: 14px; fill: none; stroke: #04140d; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.rs-chk.off { background: transparent; border: 1.5px solid #5b6a63; }
+.rs-chk.off svg { display: none; }
+.rs-chk:focus-visible { outline: 2px solid var(--emerald-soft); outline-offset: 2px; }
+
+/* Input form */
+#rs-page input { user-select: text; -webkit-user-select: text; }
+.rs-in { height: 38px; background: #121c18; border: 1px solid var(--line); border-radius: 10px; color: var(--text); font: inherit; font-size: 14px; font-weight: 500; padding: 0 12px; outline: none; min-width: 0; box-sizing: border-box; }
+.rs-in:focus { border-color: var(--emerald-primary); }
+.rs-name { flex: 1 1 auto; max-width: 260px; text-align: right; }
+.rs-price { width: 100px; text-align: right; -moz-appearance: textfield; }
+.rs-price::-webkit-outer-spin-button, .rs-price::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+
+/* Gaya: preview besar (mengisi sisa tinggi layar), lalu warna+opasitas, lalu garis */
+.rs-prevbox { position: relative; flex: 1 1 0; min-height: 64px; margin: 16px 16px 0; border-radius: 12px; overflow: hidden; border: 1px solid var(--line);
+  background: repeating-conic-gradient(#1a2521 0 25%, #121b17 0 50%) 0 0/16px 16px; }
+.rs-prev { position: absolute; inset: 16% 10%; border-radius: 3px; box-sizing: border-box; border: 3px solid var(--emerald-primary); background: transparent; }
+.rs-tools { flex: 0 0 auto; display: flex; align-items: center; gap: 14px; padding: 18px 16px 0; }
+.rs-dot { position: relative; flex: 0 0 auto; width: 32px; height: 32px; border-radius: 50%; background: var(--emerald-primary); border: 2px solid #9db0a7; box-sizing: border-box; cursor: pointer; overflow: hidden; }
+.rs-dot:focus-visible { outline: 2px solid var(--emerald-soft); outline-offset: 2px; }
+.rs-slider { position: relative; flex: 1 1 auto; height: 32px; box-sizing: border-box; touch-action: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.rs-slider::before { content: ''; position: absolute; inset: -10px 0; }
+.rs-slider u { position: absolute; left: 10px; right: 10px; top: 50%; height: 3px; margin-top: -1.5px; border-radius: 2px; background: var(--emerald-primary); }   /* garis */
+.rs-slider i { position: absolute; top: 50%; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%; background: var(--emerald-primary); }   /* titik langkah */
+.rs-slider b { position: absolute; top: 50%; width: 6px; height: 28px; margin: -14px 0 0 -3px; border-radius: 3px; background: var(--emerald-primary); }   /* batang = langkah terpilih */
+.rs-pct { flex: 0 0 auto; width: 48px; text-align: right; font-size: 14px; font-weight: 600; color: var(--silver-muted); }
+.rs-seg { flex: 0 0 auto; display: flex; margin: 16px 16px 0; padding: 4px; gap: 4px; border-radius: 12px; background: #121c18; }
+.rs-seg div { flex: 1 1 0; height: 48px; display: flex; align-items: center; justify-content: center; border-radius: 9px; border: 1px solid transparent; box-sizing: border-box; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.rs-seg div.on { background: var(--bg-deep); border-color: var(--line); }
+.rs-seg span { display: block; width: 48px; height: 0; border-top: 2px solid #6f7f78; }
+.rs-seg .dash span { border-top-style: dashed; }
+.rs-seg .dots span { border-top-style: dotted; }
+.rs-seg .sol span { border-top-style: solid; }
+.rs-seg .on span { border-top-color: #fff; }
+
+#rs-date-input { position: fixed; left: 0; top: 0; width: 1px; height: 1px; opacity: 0; pointer-events: none; border: 0; padding: 0; }
+#pips-toast { z-index: 80; }
+
+/* Layar landscape pendek: dua kolom (PARAMETER | GAYA) biar tetap 1 layar */
+@media (orientation: landscape) and (max-height: 520px) {
+  .rs-head { height: 44px; }
+  .rs-inner { max-width: none; flex-direction: row; padding-bottom: 12px; }
+  .rs-col { flex: 1 1 0; min-width: 0; margin-top: 0 !important; }
+  .rs-col.par { border-right: 1px solid var(--line); }
+  .rs-col.par .rs-row { flex: 1 1 0; height: auto; min-height: 42px; max-height: 76px; }
+  .rs-col.sty { padding-bottom: 0; }
+  .rs-tools { padding-top: 14px; }
+  .rs-seg { margin-top: 14px; }
+  .rs-seg div { height: 44px; }
+}

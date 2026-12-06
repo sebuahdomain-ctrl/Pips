@@ -1,0 +1,108 @@
+/* ============ TANDA JSON -> KOTAK TERKUNCI (v76) ============
+   Tombol #bt-json memakai kelas dasar .bt-act (css/05-backtest.css): .on = ada kotak di chart (garis bawah hijau), .warn = ada tanda bermasalah (titik amber).
+   Dialog #jt-dlg: ringkasan + daftar masalah JSON vs CSV + Hapus / Unggah ulang. Logika: js/25-json-tanda.js */
+
+#bt-json.warn::before {
+    content: '';
+    position: absolute;
+    top: 4px;
+    right: 6px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #f5b942;
+    box-shadow: 0 0 0 2px var(--bg-panel);
+}
+
+#jt-dlg {
+    position: fixed;
+    inset: 0;
+    z-index: 85;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.55);
+    touch-action: none;
+}
+#jt-dlg.hidden { display: none !important; }
+
+#jt-dlg .jt-card {
+    width: 100%;
+    max-width: 360px;
+    max-height: calc(var(--app-height) - 40px);
+    display: flex;
+    flex-direction: column;
+    padding: 18px 16px 14px;
+    border-radius: 14px;
+    background: #101815;
+    border: 1px solid rgba(52, 211, 153, 0.22);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+    color: var(--text);
+}
+#jt-dlg h3 { margin: 0 0 2px; font-size: 15px; font-weight: 700; line-height: 1.3; }
+#jt-dlg .jt-sub {
+    margin: 0 0 10px;
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--silver-muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* ringkasan: tiga pil hitungan */
+#jt-dlg .jt-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+#jt-dlg .jt-chip { padding: 4px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 700; border: 1px solid var(--line); color: var(--silver-muted); }
+#jt-dlg .jt-chip.ok { color: var(--emerald-soft); border-color: rgba(52, 211, 153, 0.35); }
+#jt-dlg .jt-chip.ohlc { color: #f5b942; border-color: rgba(245, 185, 66, 0.4); }
+#jt-dlg .jt-chip.hilang { color: #f87171; border-color: rgba(248, 113, 113, 0.4); }
+
+/* petunjuk otomatis (zona waktu, di luar rentang CSV) */
+#jt-dlg .jt-hint:empty { display: none; }
+#jt-dlg .jt-hint { margin-bottom: 10px; padding: 8px 10px; border-radius: 9px; background: rgba(245, 185, 66, 0.08); border: 1px solid rgba(245, 185, 66, 0.25); font-size: 11.5px; font-weight: 500; line-height: 1.5; color: #e6d3a3; }
+#jt-dlg .jt-hint div + div { margin-top: 4px; }
+
+/* daftar masalah (bisa digulir) */
+#jt-dlg .jt-list { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; margin-bottom: 12px; border-top: 1px solid var(--line); }
+#jt-dlg .jt-list:empty { display: none; }
+#jt-dlg .jt-it { padding: 8px 2px; border-bottom: 1px solid var(--line); font-size: 12px; line-height: 1.45; }
+#jt-dlg .jt-id { font-weight: 700; margin-right: 6px; }
+#jt-dlg .jt-k { display: inline-block; padding: 1px 7px; border-radius: 6px; font-size: 10.5px; font-weight: 700; }
+#jt-dlg .jt-k.ohlc { color: #f5b942; background: rgba(245, 185, 66, 0.12); }
+#jt-dlg .jt-k.hilang { color: #f87171; background: rgba(248, 113, 113, 0.12); }
+#jt-dlg .jt-msg { margin-top: 3px; color: var(--silver-muted); font-weight: 500; word-break: break-word; }
+#jt-dlg .jt-more, #jt-dlg .jt-okmsg { padding: 10px 2px; font-size: 12px; font-weight: 500; color: var(--silver-muted); }
+#jt-dlg .jt-okmsg { color: var(--emerald-soft); }
+
+/* tombol bawah */
+#jt-dlg .jt-btns { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+#jt-dlg .jt-btns button, #jt-dlg .jt-btns .jt-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 76px;
+    height: 36px;
+    padding: 0 14px;
+    border-radius: 9px;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--text);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+}
+#jt-dlg .jt-btns button:active, #jt-dlg .jt-btns .jt-btn:active { background: var(--press); }
+#jt-dlg .jt-btns button.pri { background: var(--emerald-primary); border-color: var(--emerald-primary); color: #04130d; }
+#jt-dlg .jt-btns button.pri:active { background: var(--emerald-soft); }
+#jt-dlg .jt-btns #jt-del { margin-right: auto; color: #f87171; }
+#jt-dlg .jt-btns #jt-del.arm { background: #b91c1c; border-color: #b91c1c; color: #fff; }
+#jt-dlg .jt-btns button:focus-visible, #jt-dlg .jt-btns .jt-btn:focus-visible { outline: 2px solid var(--emerald-soft); outline-offset: 2px; }
+@media (hover: hover) {
+    #jt-dlg .jt-btns button:hover, #jt-dlg .jt-btns .jt-btn:hover { background: var(--hover); }
+    #jt-dlg .jt-btns button.pri:hover { background: var(--emerald-soft); }
+}

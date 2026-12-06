@@ -1,0 +1,74 @@
+/* ═══════════════════════════════════════════════════════════════
+   RECTANGLE — CSS
+   Cari kode "RECT-CSS-n" untuk lompat ke bagian:
+   RECT-CSS-1  Zona gambar & zona sentuh
+   RECT-CSS-2  Toolbar (kecil, mengambang, bisa digeser)
+   RECT-CSS-3  Saat garis pilih bar replay aktif
+   RECT-CSS-4  Tombol & menu ganti kategori kotak backtest
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ---- RECT-CSS-1: Zona gambar & zona sentuh ---- */
+#rect-draw, #rect-hit { position: absolute; display: none; touch-action: none; z-index: 4; }
+#rect-draw { left: 0; top: 0; cursor: crosshair; }
+#rect-hit { cursor: move; }
+
+/* ---- RECT-CSS-2: Toolbar ---- */
+/* Gaya sama dengan bar replay: latar hijau gelap, garis tipis emerald, sudut 12px.
+   Tombol 44px, jarak antar tombol 6px (nyaman buat jempol). */
+#rect-tb { position: absolute; z-index: 6; display: none; align-items: center; gap: 4px; height: 44px; box-sizing: border-box; padding: 3px 5px 3px 0; border-radius: 12px; overflow: hidden; background: #18231e; border: 1px solid rgba(52,211,153,.22); box-shadow: 0 8px 24px rgba(0,0,0,.55), 0 0 0 1px rgba(0,0,0,.35); touch-action: none; user-select: none; -webkit-user-select: none; }
+#rect-tb.dragging { border-color: var(--emerald-primary); box-shadow: 0 12px 30px rgba(0,0,0,.65), 0 0 0 1px rgba(0,0,0,.35); }
+#rect-tb .tb-i { width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; flex: 0 0 auto; border: 0; border-radius: 10px; background: transparent; padding: 0; outline: none; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background .15s ease; touch-action: manipulation; }
+#rect-tb .tb-i:active { background: var(--press); }
+@media (hover: hover) { #rect-tb .tb-i:hover { background: var(--hover); } }
+#rect-tb .tb-i:focus-visible { outline: 2px solid var(--emerald-soft); outline-offset: -2px; }
+#rect-tb svg { width: 18px; height: 18px; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+/* Pegangan geser: kolom di kiri, dipisah garis tipis (mirip bar replay) */
+#rect-tb .g { width: 24px; height: 36px; border-radius: 0; background: transparent; cursor: grab; touch-action: none; }
+#rect-tb .g:active, #rect-tb .g:hover { background: transparent; }
+#rect-tb.dragging .g { cursor: grabbing; }
+#rect-tb .g svg { width: 14px; height: 20px; fill: #6f8a7e; stroke: none; }
+#rect-tb.dragging .g svg { fill: var(--emerald-soft); }
+#rect-tb .e svg, #rect-tb .c svg { stroke: var(--emerald-soft); }
+#rect-tb .d svg { stroke: #f05252; }
+
+
+/* ---- RECT-CSS-4: Tombol & menu ganti kategori (khusus kotak backtest True/False/Netral) ---- */
+/* ikon cincin: warna & isi dari --ck (satu keluarga untuk tombol dan menu) */
+#rect-tb .ik, #rect-km .ik { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+#rect-tb .ik circle, #rect-km .ik circle { fill: var(--ck); fill-opacity: .18; stroke: var(--ck); stroke-width: 1.5; }
+#rect-tb .ik .gl, #rect-km .ik .gl { fill: none; stroke: var(--ck); stroke-width: 1.8; }
+#rect-tb .ik-t, #rect-km .ik-t { --ck: var(--bt-t); }
+#rect-tb .ik-f, #rect-km .ik-f { --ck: var(--bt-f); }
+#rect-tb .ik-n, #rect-km .ik-n { --ck: var(--bt-n); }
+/* tombol di toolbar: ikon cincin biasa (36x36 seperti ikon lain, tanpa latar), hanya untuk kotak t/f/n */
+#rect-tb .k { display: none; }
+#rect-tb[data-k="t"] .k, #rect-tb[data-k="f"] .k, #rect-tb[data-k="n"] .k { display: flex; }
+#rect-tb .k .ik { display: none; width: 22px; height: 22px; }   /* tombol kategori sengaja diistimewakan: sedikit lebih besar dari ikon lain (18px) */
+/* keseimbangan visual: lingkaran terlihat lebih besar & berat dari bentuk terbuka (pensil, dokumen, tong), jadi garis diringankan agar tebalnya setara ikon lain */
+#rect-tb .k .ik circle { stroke-width: 1.47; fill-opacity: .12; }
+#rect-tb .k .ik .gl { stroke-width: 1.58; }   /* tebal garis tetap ~1,4px di layar, setara ikon lain */
+#rect-tb[data-k="t"] .k .ik-t, #rect-tb[data-k="f"] .k .ik-f, #rect-tb[data-k="n"] .k .ik-n { display: block; }
+/* menu list di bawah tombol; lebar & posisi kirinya diatur JS (placeKm) = persis toolbar, 191px hanya nilai awal */
+#rect-km { position: absolute; z-index: 7; display: none; flex-direction: column; gap: 2px; width: 191px; box-sizing: border-box; padding: 4px; border-radius: 12px; background: #18231e; border: 1px solid rgba(52,211,153,.22); box-shadow: 0 12px 32px rgba(0,0,0,.55), 0 0 0 1px rgba(0,0,0,.35); touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+#rect-km.open { display: flex; }
+#rect-km .km-h { padding: 6px 10px 4px; font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #8aa297; }
+#rect-km .km-i { display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 10px 0 8px; border: 0; border-radius: 9px; background: transparent; color: var(--text); font: inherit; text-align: left; cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; transition: background .15s ease; }
+#rect-km .km-i:active { background: var(--press); }
+@media (hover: hover) { #rect-km .km-i:hover { background: var(--hover); } }
+#rect-km .km-i:focus-visible { outline: 2px solid var(--emerald-soft); outline-offset: -2px; }
+#rect-km .km-i.on { background: rgba(52,211,153,.1); }
+#rect-km .km-i .ik { width: 22px; height: 22px; flex: 0 0 auto; }
+#rect-km .km-tx { flex: 1; display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+#rect-km .km-tx b { font-size: 13.5px; font-weight: 600; }
+#rect-km .km-tx small { font-size: 11px; font-weight: 500; color: #8aa297; }
+#rect-km .dot { display: none; flex: 0 0 auto; width: 7px; height: 7px; border-radius: 50%; background: var(--emerald-soft); }
+#rect-km .km-i.on .dot { display: block; }
+
+/* ---- LOCK: tombol kunci objek (gembok terbuka = bebas, tertutup = terkunci) ---- */
+#rect-tb .l svg { stroke: var(--emerald-soft); }
+#rect-tb .l .lk-on { display: none; }
+#rect-tb.locked .l .lk-on { display: block; }
+#rect-tb.locked .l .lk-off { display: none; }
+#rect-tb.locked .l { background: rgba(52,211,153,.16); }
+#rect-tb.locked .l svg { stroke: var(--emerald-primary); }
+#rect-tb.locked .d { opacity: .35; }

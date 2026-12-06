@@ -1,0 +1,48 @@
+/* ---- CP-CSS: Popup pemilih warna (dipakai modal rectangle) ---- */
+#cp-overlay { position: fixed; inset: 0; z-index: 75; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(0, 0, 0, .55); user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+#cp-overlay.hidden { display: none; }
+#cp-overlay * { box-sizing: border-box; }
+.cp { width: 100%; max-width: 380px; max-height: calc(100dvh - 32px); overflow-y: auto; background: #121b17; border: 1px solid var(--line); border-radius: 18px; padding: 16px; box-shadow: 0 20px 60px rgba(0, 0, 0, .6); color: var(--text); }
+.cp-sv { position: relative; width: 100%; aspect-ratio: 2/1; border-radius: 10px; touch-action: none; cursor: crosshair; overflow: hidden;
+  background: linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, transparent), hsl(var(--h, 200) 100% 50%); }
+.cp .knob { position: absolute; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; border: 2.5px solid #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, .5), 0 2px 6px rgba(0, 0, 0, .5); pointer-events: none; }
+.cp-lb { display: flex; justify-content: space-between; align-items: baseline; margin: 16px 0 8px; font-size: 12px; font-weight: 500; color: var(--silver-muted); }
+.cp-lb b { font-size: 12px; font-weight: 700; color: var(--text); }
+.cp-track { padding: 10px 0; margin: -10px 0; touch-action: none; cursor: pointer; }
+.cp-hue { position: relative; height: 24px; border-radius: 12px; touch-action: none; cursor: pointer; overflow: hidden;
+  background: linear-gradient(to right, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00); }
+.cp-hue .knob { top: 50%; }
+.cp-op { height: 24px; display: flex; align-items: center; }
+.cp-slider { position: relative; flex: 1 1 auto; height: 8px; border-radius: 4px; background: #2a3430; border: 1px solid #5b6a63; touch-action: none; cursor: pointer; --p: .45; }
+.cp-slider::before { content: ''; position: absolute; inset: -14px 0; }
+.cp-slider i { position: absolute; left: 0; top: 0; bottom: 0; width: calc(9px + (100% - 18px) * var(--p)); border-radius: 3px 0 0 3px; background: var(--emerald-primary); }
+.cp-slider b { position: absolute; left: calc(9px + (100% - 18px) * var(--p)); top: 50%; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: var(--emerald-primary); border: 1px solid #5b6a63; }
+.cp-now { display: flex; align-items: center; gap: 12px; margin-top: 16px; }
+.cp-prevwrap { position: relative; flex: 0 0 auto; width: 38px; height: 38px; border-radius: 50%; background: repeating-conic-gradient(#3a4540 0 25%, #222c27 0 50%) 0 0/10px 10px; }
+.cp-prev { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 50%; border: 2px solid #9db0a7; background: #1e88e5; }
+.cp-hex { flex: 1 1 auto; min-width: 0; background: transparent; border: 0; border-radius: 0; color: var(--text); font: inherit; font-size: 20px; font-weight: 500; letter-spacing: .03em; padding: 4px 0; outline: none; text-transform: uppercase; user-select: text; -webkit-user-select: text; }
+.cp-hex.bad { color: #ef4444; }
+.cp-sec { margin: 24px 0 12px; font-size: 11px; font-weight: 700; color: var(--emerald-soft); letter-spacing: .03em; }
+.cp-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+.cp-sw { width: 100%; aspect-ratio: 1; border-radius: 50%; border: 2px solid transparent; cursor: pointer; padding: 0; }
+.cp-sw.on { border-color: #fff; box-shadow: 0 0 0 2px #121b17 inset; }
+.cp-sw:active { transform: scale(.94); }
+.cp-act { display: flex; justify-content: flex-end; gap: 6px; margin: 20px -14px 0 0; }
+.cp-act button { height: 36px; padding: 0 14px; border: 0; border-radius: 8px; background: transparent; font: inherit; font-size: 12px; font-weight: 700; letter-spacing: .03em; cursor: pointer; }
+.cp-act .no { color: var(--icon); }
+.cp-act .ok { color: var(--emerald-soft); }
+.cp-act button:active { background: var(--press); }
+
+/* CP-LAND: layar landscape pendek -> dua kolom (kiri: SV, hue, opasitas | kanan: hex, warna tersimpan, tombol) biar tidak kepotong */
+@media (orientation: landscape) and (max-height: 520px) {
+  #cp-overlay { padding: 8px 16px; }
+  .cp { max-width: min(760px, 100%); max-height: calc(100dvh - 16px); display: flex; gap: 24px; padding: 12px 16px; border-radius: 14px; }
+  .cp-l, .cp-r { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; }
+  .cp-r { justify-content: space-between; }
+  .cp-lb { margin: 10px 0 6px; }
+  .cp-track { margin-top: -10px; }
+  .cp-now { margin-top: 0; }
+  .cp-sec { margin: 10px 0 8px; }
+  .cp-grid { gap: 8px; }
+  .cp-act { margin: 8px -14px 0 0; }
+}
